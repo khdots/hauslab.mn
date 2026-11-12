@@ -1,0 +1,26 @@
+---
+import type { Product } from './types';
+
+interface Props { specs: Product['data']['specs'] }
+const { specs } = Astro.props;
+---
+<section id="specs" style="padding: 160px 24px 160px">
+  <div style={`max-width: ${specs.asList ? 960 : 1080}px; margin: 0 auto`}>
+    <h2 class="rv" style="font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 5vw, 56px); line-height: 1.04; letter-spacing: -.03em; margin: 0 0 40px">Техникийн үзүүлэлт</h2>
+    {specs.asList ? (
+      <dl class="rv" style="margin: 0; border-top: 1px solid var(--ink)">
+        {specs.rows.map(([label, value]) => <div class="spec"><dt>{label}</dt><dd>{value}</dd></div>)}
+      </dl>
+    ) : (
+      <div class="rv" style="overflow-x: auto">
+        <table class="tbl">
+          <thead><tr><th>Үзүүлэлт</th>{specs.columns.map((c) => <th>{c}</th>)}</tr></thead>
+          <tbody>
+            {specs.rows.map(([label, ...values]) => <tr><td>{label}</td>{values.map((v) => <td>{v}</td>)}</tr>)}
+          </tbody>
+        </table>
+      </div>
+    )}
+    <p style="font-size: 13px; color: var(--ink-muted); margin: 20px 0 0">{specs.note}</p>
+  </div>
+</section>

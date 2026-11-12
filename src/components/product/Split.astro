@@ -1,0 +1,35 @@
+---
+import type { SectionOf } from './types';
+
+interface Props { section: SectionOf<'split'> }
+const { section: s } = Astro.props;
+const { image } = s;
+const tileStyle = image.dark
+  ? 'background: var(--ink)'
+  : 'background: #FFFFFF; border: 1px solid var(--line-soft)';
+---
+<section id={s.nav?.id} style="padding: 160px 24px 0">
+  <div style={`max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: ${s.reverse ? 'wrap-reverse' : 'wrap'}; gap: 72px; align-items: center`}>
+    {s.reverse && (
+      <div style={`flex: 1 1 440px; min-width: 0; ${tileStyle}; border-radius: 32px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden`}>
+        <img class={image.motion} src={image.src} alt={image.alt} style={`width: ${image.size}%; height: auto; display: block; border-radius: ${image.dark ? 28 : 20}px`}>
+      </div>
+    )}
+    <div style="flex: 1 1 440px; min-width: 0">
+      <div class="rv" style="font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--sun-ink)">{s.overline}</div>
+      <div class="giant" style="font-family: var(--font-display); font-weight: 700; font-size: clamp(88px, 13vw, 190px); line-height: .9; letter-spacing: -.05em; margin-top: 24px">{s.giant}</div>
+      <h2 class="rv" style="font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3.4vw, 44px); line-height: 1.1; letter-spacing: -.02em; margin: 28px 0 0">{s.title}</h2>
+      <p class="rv2" style="font-size: 19px; line-height: 1.6; color: var(--ink-muted); margin: 20px 0 0; max-width: 520px">{s.text}</p>
+      {s.chips.length > 0 && (
+        <div class="rv3" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px">
+          {s.chips.map((c) => <span style="border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 500">{c}</span>)}
+        </div>
+      )}
+    </div>
+    {!s.reverse && (
+      <div style={`flex: 1 1 440px; min-width: 0; ${tileStyle}; border-radius: 32px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden`}>
+        <img class={image.motion} src={image.src} alt={image.alt} style={`width: ${image.size}%; height: auto; display: block; border-radius: ${image.dark ? 28 : 20}px`}>
+      </div>
+    )}
+  </div>
+</section>

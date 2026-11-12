@@ -1,0 +1,30 @@
+---
+import type { SectionOf } from './types';
+
+interface Props { section: SectionOf<'band'> }
+const { section: s } = Astro.props;
+const imgStyle = s.image
+  ? s.image.fit === 'height'
+    ? `height: ${s.image.size}%; width: auto; display: block`
+    : `width: ${s.image.size}%; height: auto; display: block`
+  : '';
+---
+<section id={s.nav?.id} style="margin-top: 160px; background: var(--brand); color: #FFFFFF; padding: 160px 24px; overflow: hidden">
+  <div style="max-width: 1280px; margin: 0 auto; text-align: center">
+    <div class="giant" style="font-family: var(--font-display); font-weight: 700; font-size: clamp(110px, 20vw, 300px); line-height: .9; letter-spacing: -.05em; color: #FFFFFF">{s.giant}</div>
+    <h2 class="rv" style="font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 4vw, 56px); line-height: 1.08; letter-spacing: -.025em; margin: 40px auto 0; max-width: 820px">{s.title}</h2>
+    <p class="rv2" style="font-size: 20px; line-height: 1.6; color: var(--on-brand-muted); max-width: 700px; margin: 20px auto 0">{s.text}</p>
+  </div>
+  <div style="max-width: 1100px; margin: 96px auto 0; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+    {s.image && (
+      <div style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border-radius: 28px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden">
+        <img class="float" src={s.image.src} alt={s.image.alt} style={imgStyle}>
+      </div>
+    )}
+    <ul class="rv" style="flex: 1 1 380px; min-width: 0; list-style: none; margin: 0; padding: 0">
+      {s.list.map((li) => (
+        <li style="padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,.14); font-size: 19px"><span style="color: var(--sun); font-weight: 600; margin-right: 12px">{li.key}</span>{li.text}</li>
+      ))}
+    </ul>
+  </div>
+</section>

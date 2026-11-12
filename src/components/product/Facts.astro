@@ -1,0 +1,27 @@
+---
+import { stagger, type SectionOf } from './types';
+
+interface Props { section: SectionOf<'facts'> }
+const { section: s } = Astro.props;
+const last = s.items.length - 1;
+---
+<section id={s.nav?.id} style="padding: 160px 24px 0">
+  <div style="max-width: 1280px; margin: 0 auto">
+    <h2 class="rv" style="font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; letter-spacing: -.03em; margin: 0">{s.title}</h2>
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 48px">
+      {s.items.map((f, i) =>
+        i === last ? (
+          <div class={stagger(i)} style="background: var(--brand); color: #FFFFFF; border-radius: 24px; padding: 32px">
+            <div style="font-family: var(--font-display); font-weight: 700; font-size: 44px; letter-spacing: -.03em; color: var(--sun)">{f.value}</div>
+            <div style="font-size: 15px; color: var(--on-brand-muted); margin-top: 8px">{f.label}</div>
+          </div>
+        ) : (
+          <div class={stagger(i)} style="background: #FFFFFF; border: 1px solid var(--line-soft); border-radius: 24px; padding: 32px">
+            <div style="font-family: var(--font-display); font-weight: 700; font-size: 44px; letter-spacing: -.03em">{f.value}</div>
+            <div style="font-size: 15px; color: var(--ink-muted); margin-top: 8px">{f.label}</div>
+          </div>
+        )
+      )}
+    </div>
+  </div>
+</section>

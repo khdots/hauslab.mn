@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import ContactCta from '../components/ContactCta.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ProductHero from '../components/product/ProductHero.astro';
+import Band from '../components/product/Band.astro';
+import Split from '../components/product/Split.astro';
+import Tiles from '../components/product/Tiles.astro';
+import StickyList from '../components/product/StickyList.astro';
+import Facts from '../components/product/Facts.astro';
+import Specs from '../components/product/Specs.astro';
+import type { Product } from '../components/product/types';
+
+export async function getStaticPaths() {
+  const products = (await getCollection('products')).sort((a, b) => a.data.order - b.data.order);
+  return products.map((product) => ({
+    params: { slug: product.id },
+    props: { product, others: products.filter((p) => p.id !== product.id) },
+  }));
+}
+
+interface Props { product: Product; others: Product[] }
+const { product, others } = Astro.props;
+const p = product.data;
+
+// sub-nav: `nav` тэмдэглэсэн хэсгүүд + үзүүлэлт
+const subnav = [
+  ...p.sections.flatMap((s) => (s.nav ? [s.nav] : [])),
+  { id: 'specs', label: 'Үзүүлэлт' },
+];
+---
+<Base title={`${p.name} — TAC TAC`} description={p.description} ogImage={p.hero.image.src}>
+  <Header variant="product" productName={p.name} subnav={subnav} />
+
+  <ProductHero product={p} />
+
+  {p.sections.map((s) => {
+    switch (s.type) {
+      case 'band': return <Band section={s} />;
+      case 'split': return <Split section={s} />;
+      case 'tiles': return <Tiles section={s} />;
+      case 'list': return <StickyList section={s} />;
+      case 'facts': return <Facts section={s} />;
+    }
+  })}
+
+  <Specs specs={p.specs} />
+
+  <ContactCta
+    title={`${p.name}-ийн үнийн санал аваарай`}
+    text="Өрөөнийхөө хэмжээ, хананы зузааныг хэлэхэд л тохирох тоо ширхэг, суурилуулалтын зардлыг тооцож өгнө."
+  />
+
+  <section style="padding: 0 24px 140px">
+    <div style="max-width: 1280px; margin: 0 auto">
+      <h2 class="rv" style="font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3.4vw, 44px); letter-spacing: -.02em; margin: 0 0 32px">Бусад бүтээгдэхүүн</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px">
+        {others.map((o) => <ProductCard product={o} variant="compact" />)}
+      </div>
+    </div>
+  </section>
+
+  <Footer compact />
+</Base>

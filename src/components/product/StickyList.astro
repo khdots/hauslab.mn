@@ -1,0 +1,29 @@
+---
+import type { SectionOf } from './types';
+
+interface Props { section: SectionOf<'list'> }
+const { section: s } = Astro.props;
+const last = s.items.length - 1;
+---
+<section id={s.nav?.id} style="margin-top: 160px; background: #FFFFFF; padding: 160px 24px; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft)">
+  <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 72px">
+    <div class="stick" style="flex: 1 1 380px; min-width: 0; position: sticky; top: 140px; align-self: flex-start">
+      <div class="rv" style="font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--sun-ink)">{s.overline}</div>
+      <h2 class="rv" style="font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.03em; margin: 20px 0 0">{s.title}</h2>
+      <p class="rv2" style="font-size: 18px; line-height: 1.6; color: var(--ink-muted); margin: 20px 0 0">{s.text}</p>
+    </div>
+    <ol style="flex: 1 1 520px; min-width: 0; list-style: none; margin: 0; padding: 0">
+      {s.items.map((it, i) => (
+        <li class="rv" style={`display: flex; gap: 20px; align-items: baseline; padding: 30px 0${i < last ? '; border-bottom: 1px solid var(--line-soft)' : ''}`}>
+          {it.dot
+            ? <span style={`width: 12px; height: 12px; border-radius: 50%; background: ${it.dot}; flex: none`}></span>
+            : <span style="font-size: 14px; font-weight: 600; color: var(--sun-ink); min-width: 28px">{String(i + 1).padStart(2, '0')}</span>}
+          <div>
+            <div style="font-family: var(--font-display); font-size: 26px; font-weight: 700">{it.title}</div>
+            <div style="font-size: 15px; color: var(--ink-muted); margin-top: 4px">{it.sub}</div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

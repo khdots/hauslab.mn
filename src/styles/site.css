@@ -1,0 +1,86 @@
+/* TAC TAC — бүх токен, класс, keyframe. Дүрмийг DESIGN.md §2–7-оос үз. */
+
+@font-face{font-family:"Inter";src:url("/assets/fonts/Inter-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Inter";src:url("/assets/fonts/Inter-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Inter";src:url("/assets/fonts/Inter-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter Display";src:url("/assets/fonts/InterDisplay-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Inter Display";src:url("/assets/fonts/InterDisplay-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  /* брэнд */
+  --brand:#12302A;--brand-hover:#1D4A40;--brand-tint:#DCE7E1;
+  --sun:#E9A23B;--sun-ink:#8A5208;
+  /* саармаг */
+  --paper:#F6F4EE;--surface:#FFFFFF;--surface-sunk:#ECE8DF;
+  --line:#D9D4C7;--line-soft:#E6E1D6;--line-strong:#C9C4B8;
+  --ink:#13201C;--ink-muted:#55625C;
+  /* бараан дэвсгэр дээрх текст */
+  --on-brand:#FFFFFF;--on-brand-muted:#C8D6D0;--on-brand-subtle:#A9BDB5;
+  /* фонт */
+  --font-display:"Inter Display",Inter,sans-serif;
+  --font-sans:Inter,"Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper)}
+img{max-width:100%}
+a{color:var(--brand)}a:hover{color:var(--brand-hover)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
+
+.navlink{color:var(--ink-muted);text-decoration:none;transition:color .2s}.navlink:hover{color:var(--ink)}
+
+/* карт */
+.lift{transition:transform .5s var(--ease),box-shadow .5s,border-color .3s}
+.lift:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(19,32,28,.35);border-color:var(--line-strong)}
+.lift:hover .cimg{transform:scale(1.05)}
+.cimg{transition:transform 1s var(--ease)}
+.arrow{display:inline-block;transition:transform .3s}.lift:hover .arrow{transform:translateX(4px)}
+.tile{transition:transform .4s var(--ease)}
+.tile:hover{transform:translateY(-4px)}
+
+/* хэвтээ гүйлгэх мөр */
+.rail{scroll-snap-type:x mandatory;scrollbar-width:none}.rail::-webkit-scrollbar{display:none}
+.rail > *{scroll-snap-align:start}
+
+/* үзүүлэлт */
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding:18px 0;border-bottom:1px solid var(--line);font-size:16px;gap:16px}
+.spec dt{color:var(--ink-muted)}.spec dd{margin:0;font-weight:600;text-align:right}
+.tbl{width:100%;border-collapse:collapse;font-size:15px;min-width:560px}
+.tbl th,.tbl td{padding:16px 12px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tbl th:first-child,.tbl td:first-child{text-align:left;color:var(--ink-muted);font-weight:400;padding-left:0}
+.tbl thead th{color:var(--ink);font-weight:600;border-bottom:1px solid var(--ink);font-size:14px}
+.tbl td{font-weight:600}
+
+/* хөдөлгөөн — scroll-driven animation */
+@supports (animation-timeline: view()) {
+ .motion .rv{animation:rv linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+ .motion .rv2{animation:rv linear both;animation-timeline:view();animation-range:entry 10% cover 38%}
+ .motion .rv3{animation:rv linear both;animation-timeline:view();animation-range:entry 20% cover 46%}
+ .motion .reveal-frame{animation:frame linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+ .motion .zoom{animation:zoom linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+ .motion .dim{animation:dim linear both;animation-timeline:view();animation-range:entry 30% cover 55%}
+ .motion .stat{animation:stat linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
+ .motion .line{animation:line linear both;animation-timeline:view();animation-range:entry 20% cover 50%}
+ .motion .giant{animation:giant linear both;animation-timeline:view();animation-range:entry 0% cover 50%}
+ .motion .spin{animation:spin linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+ .motion .float{animation:float linear both;animation-timeline:view();animation-range:entry 0% exit 100%}
+ @keyframes rv{from{opacity:0;transform:translateY(56px)}to{opacity:1;transform:none}}
+ @keyframes frame{from{clip-path:inset(6% 9% 6% 9% round 40px);transform:scale(.96)}to{clip-path:inset(0 0 0 0 round 24px);transform:none}}
+ @keyframes zoom{from{transform:scale(1.22)}to{transform:scale(1)}}
+ @keyframes dim{from{color:#CFCABE}to{color:var(--ink)}}
+ @keyframes stat{from{opacity:0;transform:translateY(40px) scale(.95)}to{opacity:1;transform:none}}
+ @keyframes line{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+ @keyframes giant{from{opacity:0;transform:scale(.7);letter-spacing:.04em}to{opacity:1;transform:none;letter-spacing:-.05em}}
+ @keyframes spin{from{transform:rotate(-25deg) scale(.85)}to{transform:rotate(20deg) scale(1.05)}}
+ @keyframes float{from{transform:translateY(80px)}to{transform:translateY(-80px)}}
+}
+
+/* Safari зэрэг scroll-driven animation дэмждэггүй хөтчийн fallback (motion.js) */
+.io .rv,.io .rv2,.io .rv3,.io .stat,.io .giant{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.io .rv2{transition-delay:.08s}.io .rv3{transition-delay:.16s}
+.io .in{opacity:1 !important;transform:none !important}
+
+@media (max-width:860px){.stick{position:static !important}.navlinks{display:none !important}}
+@media (max-width:640px){.hide-sm{display:none !important}}

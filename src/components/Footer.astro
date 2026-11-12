@@ -1,0 +1,51 @@
+---
+import { site } from '../data/site';
+
+interface Props {
+  /** compact: бүтээгдэхүүний хуудасны нэг мөр footer */
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+{compact ? (
+  <footer style="border-top: 1px solid var(--line); padding: 48px 24px 64px">
+    <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center; font-size: 14px; color: var(--ink-muted)">
+      <img src="/assets/img/tac-primary.svg" alt="TAC TAC" style="height: 20px; width: auto; display: block">
+      <span>{site.slogan}</span>
+      <a href="/" style="color: var(--brand); font-weight: 600; text-decoration: none">← Нүүр хуудас</a>
+    </div>
+  </footer>
+) : (
+  <footer style="border-top: 1px solid var(--line); padding: 72px 24px 48px">
+    <div style="max-width: 1280px; margin: 0 auto">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 40px">
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <img src="/assets/img/tac-primary.svg" alt="TAC TAC" style="height: 22px; width: auto; display: block; align-self: flex-start">
+          <span style="font-size: 14px; color: var(--ink-muted); line-height: 1.6">{site.slogan}.</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+          <span style="font-weight: 600">Шийдлүүд</span>
+          <a class="navlink" href="/#products">Агааржуулалт</a>
+          <span style="color: var(--ink-muted)">Нарны эрчим хүч (удахгүй)</span>
+          <span style="color: var(--ink-muted)">АОС-ын шийдэл (удахгүй)</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+          <span style="font-weight: 600">Компани</span>
+          <a class="navlink" href="/#process">Үйлчилгээ</a>
+          <a class="navlink" href="/#how">Хэрхэн ажилладаг</a>
+          <a class="navlink" href="#contact">Холбоо барих</a>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+          <span style="font-weight: 600">Холбоо барих</span>
+          <a class="navlink" href={site.tel}>{site.phone}</a>
+          <span style="color: var(--ink-muted)">{site.email}</span>
+          <span style="color: var(--ink-muted)">{site.city}</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line-soft); font-size: 13px; color: var(--ink-muted)">
+        <span>© {site.year} TAC TAC</span>
+        <span>Airwoods бүтээгдэхүүний албан ёсны борлуулагч [батлах]</span>
+      </div>
+    </div>
+  </footer>
+)}

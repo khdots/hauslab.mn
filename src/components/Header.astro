@@ -1,0 +1,48 @@
+---
+interface SubnavItem { id: string; label: string }
+interface Props {
+  /** home: нүүрний anchor-ууд; product: нүүр рүү буцах линк + sub-nav */
+  variant?: 'home' | 'product';
+  productName?: string;
+  subnav?: SubnavItem[];
+}
+
+const { variant = 'home', productName, subnav = [] } = Astro.props;
+const home = variant === 'home';
+const p = home ? '' : '/'; // anchor-ийн угтвар
+
+const links = home
+  ? [
+      { href: '#solutions', label: 'Шийдлүүд' },
+      { href: '#products', label: 'Бүтээгдэхүүн' },
+      { href: '#how', label: 'Хэрхэн ажилладаг' },
+      { href: '#process', label: 'Үйлчилгээ' },
+      { href: '#contact', label: 'Холбоо барих' },
+    ]
+  : [
+      { href: `${p}#solutions`, label: 'Шийдлүүд' },
+      { href: `${p}#products`, label: 'Бүтээгдэхүүн' },
+      { href: `${p}#process`, label: 'Үйлчилгээ' },
+      { href: '#contact', label: 'Холбоо барих' },
+    ];
+---
+{home && (
+  <div style="background: var(--brand); color: var(--brand-tint); font-size: 13px; text-align: center; padding: 10px 24px">Airwoods агааржуулагчид одоо Монголд · <a href="#products" style="color: var(--sun); font-weight: 600; text-decoration: none">Танилцах →</a></div>
+)}
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(246,244,238,.78); backdrop-filter: saturate(1.5) blur(18px); -webkit-backdrop-filter: saturate(1.5) blur(18px); border-bottom: 1px solid rgba(19,32,28,.08)">
+  <div style="max-width: 1280px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 44px">
+    <a href={home ? '#top' : '/'} aria-label="TAC TAC нүүр" style="display: flex"><img src="/assets/img/tac-primary.svg" alt="TAC TAC" style="height: 22px; width: auto; display: block"></a>
+    <nav class="navlinks" style="display: flex; gap: 30px; font-size: 14px; font-weight: 500; flex: 1">
+      {links.map((l) => <a class="navlink" href={l.href}>{l.label}</a>)}
+    </nav>
+    <a href="#contact" style="margin-left: auto; background: var(--brand); color: #FFFFFF; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 999px; white-space: nowrap">{home ? 'Зөвлөгөө авах' : 'Үнийн санал авах'}</a>
+  </div>
+  {productName && (
+    <div style="border-top: 1px solid rgba(19,32,28,.06)">
+      <div style="max-width: 1280px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 14px">
+        <span style="font-family: var(--font-display); font-weight: 700; font-size: 17px; margin-right: auto">{productName}</span>
+        {subnav.map((s) => <a class="navlink" href={`#${s.id}`}>{s.label}</a>)}
+      </div>
+    </div>
+  )}
+</header>
