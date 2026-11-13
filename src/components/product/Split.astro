@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import type { SectionOf } from './types';
 
 interface Props { section: SectionOf<'split'> }
@@ -12,7 +13,7 @@ const tileStyle = image.dark
   <div style={`max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: ${s.reverse ? 'wrap-reverse' : 'wrap'}; gap: 72px; align-items: center`}>
     {s.reverse && (
       <div style={`flex: 1 1 440px; min-width: 0; ${tileStyle}; border-radius: 32px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden`}>
-        <img class={image.motion} src={image.src} alt={image.alt} style={`width: ${image.size}%; height: auto; display: block; border-radius: ${image.dark ? 28 : 20}px`}>
+        <Image class={image.motion} src={image.src} alt={image.alt} widths={[400, 800, 1200]} sizes="(min-width: 1280px) 600px, 90vw" style={`width: ${image.size}%; height: auto; display: block; border-radius: ${image.dark ? 28 : 20}px`} />
       </div>
     )}
     <div style="flex: 1 1 440px; min-width: 0">
@@ -28,7 +29,7 @@ const tileStyle = image.dark
     </div>
     {!s.reverse && (
       <div style={`flex: 1 1 440px; min-width: 0; ${tileStyle}; border-radius: 32px; aspect-ratio: 1 / 1; display: flex; align-items: center; justify-content: center; overflow: hidden`}>
-        <img class={image.motion} src={image.src} alt={image.alt} style={`width: ${image.size}%; height: auto; display: block; border-radius: ${image.dark ? 28 : 20}px`}>
+        <Image class={image.motion} src={image.src} alt={image.alt} widths={[400, 800, 1200]} sizes="(min-width: 1280px) 600px, 90vw" style={`width: ${image.size}%; height: auto; display: block; border-radius: ${image.dark ? 28 : 20}px`} />
       </div>
     )}
   </div>

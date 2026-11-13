@@ -1,0 +1,160 @@
+---
+/**
+ * Гүйлгэхэд задардаг харагдац (Apple маяг), JS framework-гүй.
+ * 1) угсарсан зураг → 2) хоолой нь алга болж эд ангиуд салж гарна → 3) алхам бүрт нэг эд анги томорч тайлбар гарна.
+ * JS-гүй эсвэл prefers-reduced-motion үед: статик задалсан зураг + бүх тайлбар жагсаалтаар.
+ */
+import { Image } from 'astro:assets';
+import type { SectionOf } from './types';
+
+interface Props { section: SectionOf<'explode'> }
+const { section: s } = Astro.props;
+const a = s.assembled;
+---
+<section id={s.nav?.id} class="xp" data-xp data-steps={s.steps.length} style={`--xp-aspect: ${s.aspect}`}>
+  <div class="xp-sticky">
+    <div class="xp-head">
+      <div style="font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--sun-ink)">{s.overline}</div>
+      <h2 style="font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -.03em; margin: 14px auto 0; max-width: 820px">{s.title}</h2>
+    </div>
+
+    <div class="xp-view">
+      <div class="xp-stage">
+        <Image class="xp-assembled" src={a.src} alt={a.alt} widths={[800, 1600, 2400]} sizes="(min-width: 1280px) 1232px, 100vw"
+          style={`left: ${a.x}%; top: ${a.y}%; width: ${a.w}%`} />
+        {s.layers.map((l) => (
+          <Image class="xp-layer" src={l.src} alt={l.alt} widths={[400, 800, Math.min(1200, l.src.width)]} sizes="(min-width: 1280px) 640px, 70vw"
+            data-id={l.id} data-x={l.x} data-y={l.y} data-w={l.w} data-dx={l.dx}
+            data-h={(l.w * (l.src.height / l.src.width) * s.aspect).toFixed(2)}
+            style={`left: ${l.x}%; top: ${l.y}%; width: ${l.w}%`} />
+        ))}
+      </div>
+    </div>
+
+    <ol class="xp-steps">
+      {s.steps.map((st) => (
+        <li data-layer={st.layer}>
+          <div class="xp-key">{st.key}</div>
+          <h3>{st.title}</h3>
+          <p>{st.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="xp-dots" aria-hidden="true">{s.steps.map(() => <span></span>)}</div>
+  </div>
+</section>
+
+<style>
+  .xp { background: #FFFFFF; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); margin-top: 160px; padding: 120px 24px; }
+  .xp-sticky { max-width: 1280px; margin: 0 auto; }
+  .xp-head { text-align: center; }
+  .xp-view { position: relative; margin: 56px auto 0; overflow: hidden; }
+  .xp-stage { position: relative; width: 100%; aspect-ratio: var(--xp-aspect); transform-origin: 50% 50%; will-change: transform; }
+  .xp-stage :global(img) { position: absolute; height: auto; display: block; }
+  .xp-stage :global(.xp-assembled) { display: none; }
+  .xp-steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+  .xp-steps li { border-top: 1px solid var(--ink); padding-top: 20px; }
+  .xp-key { font-family: var(--font-display); font-weight: 700; font-size: 40px; letter-spacing: -.03em; color: var(--sun-ink); line-height: 1; }
+  .xp-steps h3 { font-family: var(--font-display); font-size: 24px; letter-spacing: -.015em; margin: 14px 0 8px; }
+  .xp-steps p { font-size: 16px; line-height: 1.6; color: var(--ink-muted); margin: 0; }
+  .xp-dots { display: none; }
+
+  /* ── идэвхтэй (JS + хөдөлгөөн зөвшөөрсөн) ── */
+  .xp.is-live { padding: 0 24px; height: calc(var(--xp-len, 6.5) * 100svh); }
+  .is-live .xp-sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 116px 0 20px; }
+  .is-live .xp-view { margin-top: clamp(12px, 3vh, 40px); width: min(100%, calc((100svh - 400px) * var(--xp-aspect) / 1.45)); aspect-ratio: calc(var(--xp-aspect) / 1.45); display: flex; align-items: center; }
+  .is-live .xp-stage :global(.xp-assembled) { display: block; }
+  .is-live .xp-steps { position: relative; display: block; min-height: 170px; margin-top: clamp(12px, 3vh, 40px); }
+  .is-live .xp-steps li { position: absolute; inset: 0 auto auto 50%; width: min(640px, 100%); transform: translate(-50%, 16px); text-align: center; border: 0; padding: 0; opacity: 0; transition: opacity .18s linear, transform .18s linear; }
+  .is-live .xp-steps li.on { opacity: 1; transform: translate(-50%, 0); transition: opacity .45s var(--ease) .16s, transform .45s var(--ease) .16s; }
+  .is-live .xp-dots { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+  .xp-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .3s, width .3s; }
+  .xp-dots span.on { width: 22px; border-radius: 3px; background: var(--brand); }
+  @media (max-width: 720px) {
+    .is-live .xp-sticky { padding-top: 140px; }
+    .is-live .xp-view { width: min(100%, calc((100svh - 440px) * var(--xp-aspect) / 2.2)); aspect-ratio: calc(var(--xp-aspect) / 2.2); }
+    .is-live .xp-steps { min-height: 210px; }
+    .xp-key { font-size: 32px; }
+    .xp-steps h3 { font-size: 21px; }
+    .xp-steps p { font-size: 15px; }
+  }
+</style>
+
+<script>
+  const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const ease = (t: number) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-xp]').forEach((sec) => {
+    if (reduced) return; // статик хувилбар хэвээр
+    const stage = sec.querySelector<HTMLElement>('.xp-stage')!;
+    const assembled = sec.querySelector<HTMLElement>('.xp-assembled')!;
+    const layers = [...sec.querySelectorAll<HTMLElement>('.xp-layer')].map((el) => ({
+      el,
+      id: el.dataset.id!,
+      x: +el.dataset.x!, y: +el.dataset.y!, w: +el.dataset.w!, h: +el.dataset.h!, dx: +el.dataset.dx!,
+    }));
+    const steps = [...sec.querySelectorAll<HTMLElement>('.xp-steps li')];
+    const dots = [...sec.querySelectorAll<HTMLElement>('.xp-dots span')];
+    const n = steps.length;
+
+    // алхам бүрийн төв (олон эд анги бол нийлбэр хүрээний төв)
+    const centers = steps.map((li) => {
+      const ids = li.dataset.layer!.split(',').map((x) => x.trim());
+      const ls = layers.filter((l) => ids.includes(l.id));
+      const x0 = Math.min(...ls.map((l) => l.x)), x1 = Math.max(...ls.map((l) => l.x + l.w));
+      const y0 = Math.min(...ls.map((l) => l.y)), y1 = Math.max(...ls.map((l) => l.y + l.h));
+      return { ids, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+    });
+
+    sec.classList.add('is-live');
+    sec.style.setProperty('--xp-len', String(n + 2.5));
+
+    const INTRO = 0.06, EXPLODE_END = 0.24, STEPS_START = 0.3;
+    let ticking = false;
+
+    function update() {
+      ticking = false;
+      const r = sec.getBoundingClientRect();
+      const total = sec.offsetHeight - innerHeight;
+      const p = clamp(-r.top / total);
+      const Z = innerWidth < 720 ? 2.5 : 1.9;
+
+      // 1–2: угсарсан → задарна
+      const t = ease(clamp((p - INTRO) / (EXPLODE_END - INTRO)));
+      assembled.style.opacity = String(1 - clamp(t / 0.4));
+      const appear = clamp((t - 0.1) / 0.35);
+      // 3: алхмууд
+      const sp = clamp((p - STEPS_START) / (1 - STEPS_START)) * n; // 0..n
+      const i = Math.min(n - 1, Math.floor(sp));
+      const local = sp - i;
+      const zt = ease(clamp((p - EXPLODE_END) / (STEPS_START - EXPLODE_END + 0.04)));
+      const move = i < n - 1 ? ease(clamp((local - 0.72) / 0.28)) : 0;
+      const c0 = centers[i], c1 = centers[Math.min(n - 1, i + 1)];
+      const cx = lerp(50, lerp(c0.cx, c1.cx, move), zt);
+      const cy = lerp(50, lerp(c0.cy, c1.cy, move), zt);
+      const z = lerp(1, Z, zt);
+      const rot = (1 - t) * -9;
+      stage.style.transform = `perspective(1800px) rotateY(${rot}deg) translate(${(50 - cx) * z}%, ${(50 - cy) * z}%) scale(${z})`;
+
+      const activeIds = move > 0.5 ? c1.ids : c0.ids;
+      for (const l of layers) {
+        const tx = (l.dx / l.w) * 100 * (1 - t); // stage % → өөрийн өргөний %
+        const focus = activeIds.includes(l.id) ? 1 : lerp(1, 0.22, zt);
+        l.el.style.opacity = String(appear * focus);
+        l.el.style.transform = `translateX(${tx}%)`;
+      }
+      const show = p >= EXPLODE_END - 0.02;
+      const activeIdx = move > 0.5 ? i + 1 : i;
+      steps.forEach((li, k) => li.classList.toggle('on', show && k === activeIdx));
+      dots.forEach((d, k) => d.classList.toggle('on', show && k === activeIdx));
+    }
+
+    const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    update();
+  });
+</script>

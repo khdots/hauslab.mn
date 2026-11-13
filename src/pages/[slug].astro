@@ -12,6 +12,7 @@ import Tiles from '../components/product/Tiles.astro';
 import StickyList from '../components/product/StickyList.astro';
 import Facts from '../components/product/Facts.astro';
 import Specs from '../components/product/Specs.astro';
+import Explode from '../components/product/Explode.astro';
 import type { Product } from '../components/product/types';
 
 export async function getStaticPaths() {
@@ -32,7 +33,7 @@ const subnav = [
   { id: 'specs', label: 'Үзүүлэлт' },
 ];
 ---
-<Base title={`${p.name} — TAC TAC`} description={p.description} ogImage={p.hero.image.src}>
+<Base title={`${p.name} — TAC TAC`} description={p.description} ogImage={p.hero.image.src.src}>
   <Header variant="product" productName={p.name} subnav={subnav} />
 
   <ProductHero product={p} />
@@ -44,6 +45,7 @@ const subnav = [
       case 'tiles': return <Tiles section={s} />;
       case 'list': return <StickyList section={s} />;
       case 'facts': return <Facts section={s} />;
+      case 'explode': return <Explode section={s} />;
     }
   })}
 
