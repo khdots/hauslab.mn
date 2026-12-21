@@ -1,0 +1,194 @@
+---
+/**
+ * Агаарын зам — хажуугаас харсан зураг дээр агаар гаднаас (баруун) өрөө рүү (зүүн) урсана.
+ * Цэнхэр цэг = хүйтэн агаар, саарал = тоос (шүүлтүүр дээр зогсоно), улбар шар = дулаацсан агаар.
+ * Гүйлгэхэд алхам бүрт нэг цэг тодорч, доор нь тайлбар гарна.
+ * JS-гүй / reduced-motion үед: статик зураг + дугаартай цэгүүд + бүх тайлбар.
+ */
+import { Image } from 'astro:assets';
+import type { SectionOf } from './types';
+
+interface Props { section: SectionOf<'flow'> }
+const { section: s } = Astro.props;
+const ROOM = 12; // зүүн талд «өрөө» гэх зай (stage-ийн %)
+const sx = (x: number) => ROOM + (x * (100 - ROOM)) / 100;
+const aspect = (s.image.src.width / s.image.src.height) / ((100 - ROOM) / 100);
+const tones = { cold: '#7CB8E8', clean: '#1D4A40', warm: '#E9A23B', room: '#E9A23B' };
+const ink = { cold: '#12302A', clean: '#FFFFFF', warm: '#12302A', room: '#12302A' };
+const warm = s.stations.find((st) => st.tone === 'warm');
+const clean = s.stations.find((st) => st.tone === 'clean');
+---
+<section id={s.nav?.id} class="fl" data-flow
+  data-from={sx(s.duct.from)} data-to={sx(s.duct.to) - ROOM} data-y={s.duct.y}
+  data-warm={warm ? sx(warm.x) : ''} data-clean={clean ? sx(clean.x) : ''}
+  style={`--fl-aspect: ${aspect.toFixed(4)}`}>
+  <div class="sticky">
+    <div class="head">
+      <div class="over">{s.overline}</div>
+      <h2>{s.title}</h2>
+    </div>
+
+    <div class="view">
+      <div class="stage">
+        <span class="side out">ГАДНА</span>
+        <span class="side in">ӨРӨӨНД</span>
+        <Image class="img" src={s.image.src} alt={s.image.alt} widths={[800, 1400, 2000]} sizes="(min-width: 1280px) 1150px, 92vw"
+          style={`left: ${ROOM}%; width: ${100 - ROOM}%`} />
+        <canvas class="cv" aria-hidden="true"></canvas>
+        {s.stations.map((st, i) => (
+          <span class="mark" data-i={i} style={`left: ${sx(st.x)}%; top: ${s.duct.y}%; --c: ${tones[st.tone]}; --ci: ${ink[st.tone]}`}>{i + 1}</span>
+        ))}
+      </div>
+    </div>
+
+    <ol class="steps">
+      {s.stations.map((st, i) => (
+        <li>
+          <div class="key"><span class="num">{i + 1}</span>{st.key}</div>
+          <h3>{st.title}</h3>
+          <p>{st.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="dots" aria-hidden="true">{s.stations.map(() => <span></span>)}</div>
+  </div>
+</section>
+
+<style>
+  .fl { background: var(--brand); color: #FFFFFF; margin-top: 160px; padding: 120px 24px; overflow: clip; }
+  .sticky { max-width: 1280px; margin: 0 auto; }
+  .head { text-align: center; }
+  .over { font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--sun); }
+  h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -.03em; margin: 14px auto 0; max-width: 860px; }
+  .view { margin: 48px auto 0; width: 100%; }
+  .stage { position: relative; width: 100%; aspect-ratio: var(--fl-aspect); }
+  .stage :global(.img) { position: absolute; top: 0; height: 100%; object-fit: contain; display: block; }
+  .cv { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .side { position: absolute; top: -34px; font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--on-brand-subtle); }
+  .side.out { right: 0; }
+  .side.in { left: 0; }
+  .mark { position: absolute; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; color: var(--ci); background: var(--c); box-shadow: 0 0 0 6px rgba(18, 48, 42, .55); transition: transform .4s var(--ease), box-shadow .4s; }
+  .steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+  .steps li { border-top: 1px solid rgba(255, 255, 255, .25); padding-top: 18px; }
+  .key { display: flex; align-items: center; gap: 12px; font-family: var(--font-display); font-weight: 700; font-size: 36px; letter-spacing: -.03em; color: var(--sun); line-height: 1; }
+  .num { flex: none; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 15px; display: inline-flex; align-items: center; justify-content: center; letter-spacing: 0; }
+  h3 { font-family: var(--font-display); font-size: 23px; letter-spacing: -.015em; margin: 14px 0 8px; }
+  .steps p { font-size: 18px; line-height: 1.6; color: var(--on-brand-muted); margin: 0; }
+  .dots { display: none; }
+
+  /* ── идэвхтэй ── */
+  .fl.is-live { padding: 0 24px; height: calc(var(--fl-len, 6) * 100svh); }
+  .is-live .sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 132px 0 20px; }
+  .is-live .view { margin-top: clamp(40px, 6vh, 64px); width: min(100%, calc((100svh - 470px) * var(--fl-aspect))); }
+  .is-live .mark { transform: translate(-50%, -50%) scale(.72); opacity: .55; }
+  .is-live .mark.on { transform: translate(-50%, -50%) scale(1.15); opacity: 1; box-shadow: 0 0 0 8px rgba(233, 162, 59, .28), 0 0 0 18px rgba(233, 162, 59, .1); }
+  .is-live .mark.done { opacity: .9; }
+  .is-live .steps { position: relative; display: block; min-height: 180px; margin-top: clamp(16px, 3vh, 36px); }
+  .is-live .steps li { position: absolute; inset: 0 auto auto 50%; width: min(660px, 100%); transform: translate(-50%, 16px); text-align: center; border: 0; padding: 0; opacity: 0; transition: opacity .18s linear, transform .18s linear; }
+  .is-live .steps li.on { opacity: 1; transform: translate(-50%, 0); transition: opacity .45s var(--ease) .16s, transform .45s var(--ease) .16s; }
+  .is-live .key { justify-content: center; }
+  .is-live .dots { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+  .dots span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, .3); transition: background .3s, width .3s; }
+  .dots span.on { width: 22px; border-radius: 3px; background: var(--sun); }
+  @media (max-width: 720px) {
+    .is-live .sticky { padding-top: 140px; }
+    .is-live .view { width: min(100%, calc((100svh - 500px) * var(--fl-aspect))); }
+    .is-live .steps { min-height: 230px; }
+    .mark { width: 28px; height: 28px; font-size: 13px; box-shadow: 0 0 0 4px rgba(18, 48, 42, .55); }
+    .key { font-size: 30px; }
+    h3 { font-size: 21px; }
+    .steps p { font-size: 16px; }
+  }
+</style>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+
+  document.querySelectorAll<HTMLElement>('[data-flow]').forEach((sec) => {
+    const canvas = sec.querySelector<HTMLCanvasElement>('.cv')!;
+    const ctx = canvas.getContext('2d')!;
+    const marks = [...sec.querySelectorAll<HTMLElement>('.mark')];
+    const steps = [...sec.querySelectorAll<HTMLElement>('.steps li')];
+    const dots = [...sec.querySelectorAll<HTMLElement>('.dots span')];
+    const n = steps.length;
+    const FROM = +sec.dataset.from!, TO = +sec.dataset.to!, Y = +sec.dataset.y!;
+    const WARM = sec.dataset.warm ? +sec.dataset.warm : -1;
+    const CLEAN = sec.dataset.clean ? +sec.dataset.clean : -1;
+
+    // ── бөөмс (canvas) ──
+    type P = { x: number; y: number; v: number; r: number; dust: boolean; a: number };
+    const ps: P[] = [];
+    const spawn = (x = FROM): P => ({
+      x, y: Y + (Math.random() - 0.5) * 26, v: 0.10 + Math.random() * 0.07,
+      r: 2.2 + Math.random() * 2.6, dust: Math.random() < 0.28, a: 1,
+    });
+    for (let i = 0; i < 70; i++) ps.push(spawn(TO + Math.random() * (FROM - TO)));
+
+    let W = 0, H = 0;
+    const size = () => {
+      const r = canvas.getBoundingClientRect();
+      const dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    size();
+    addEventListener('resize', size);
+
+    const color = (p: P) => {
+      if (p.dust) return `rgba(150,150,140,${p.a})`;
+      if (WARM < 0) return `rgba(124,184,232,${p.a})`;
+      const t = clamp((WARM + 3 - p.x) / 6); // халаагуурын орчимд улбар шар болно
+      const r = Math.round(124 + (233 - 124) * t), g = Math.round(184 + (162 - 184) * t), b = Math.round(232 + (59 - 232) * t);
+      return `rgba(${r},${g},${b},${p.a})`;
+    };
+
+    function draw() {
+      ctx.clearRect(0, 0, W, H);
+      for (const p of ps) {
+        const px = (p.x / 100) * W, py = (p.y / 100) * H;
+        ctx.beginPath(); ctx.fillStyle = color(p); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
+        if (!p.dust && WARM >= 0 && p.x < WARM) { // дулаан туяа
+          ctx.beginPath(); ctx.fillStyle = `rgba(233,162,59,${0.18 * p.a})`; ctx.arc(px, py, p.r * 2.6, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }
+    function tick() {
+      for (const p of ps) {
+        p.x -= p.v;
+        if (p.dust && CLEAN >= 0 && p.x < CLEAN + 1.5) { p.x = CLEAN + 1.5; p.a -= 0.02; } // шүүлтүүр дээр баригдана
+        if (!p.dust && p.x < ROOM_FADE) { p.a -= 0.025; p.y += (Math.random() - 0.5) * 0.6; } // өрөөнд тарна
+        if (p.a <= 0 || p.x < TO - 6) Object.assign(p, spawn());
+      }
+      draw();
+      if (running) requestAnimationFrame(tick);
+    }
+    const ROOM_FADE = TO + 6;
+
+    if (reduced) { draw(); return; } // статик — бөөмс зогсонги
+    let running = false;
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting && !running) { running = true; requestAnimationFrame(tick); }
+      else if (!e.isIntersecting) running = false;
+    });
+    io.observe(sec);
+
+    // ── гүйлгэлтийн алхмууд ──
+    sec.classList.add('is-live');
+    sec.style.setProperty('--fl-len', String(n + 1.6));
+    requestAnimationFrame(size);
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const r = sec.getBoundingClientRect();
+      const p = clamp(-r.top / (sec.offsetHeight - innerHeight));
+      const i = Math.min(n - 1, Math.floor(clamp((p - 0.04) / 0.92) * n));
+      marks.forEach((m, k) => { m.classList.toggle('on', k === i); m.classList.toggle('done', k < i); });
+      steps.forEach((li, k) => li.classList.toggle('on', k === i));
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  });
+</script>

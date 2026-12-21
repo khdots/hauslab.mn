@@ -1,0 +1,154 @@
+---
+/**
+ * «Цонх цантах, булан мөстөх, мөөгөнцөр» — Монголын айлуудын түгээмэл асуудал.
+ * Шалтгааныг энгийнээр тайлбарлаж, 3 төхөөрөмжөөс алийг нь сонгохыг шударгаар эрэмбэлнэ.
+ * Өгөгдөл: ECO-Comfort Plus — агаар гаргаж, дулаан хэмнэнэ; AV-EW8 — зөвхөн оруулна;
+ * AV-EW15 — гаргадаггүй, гарын авлагаар өрөөний чийгшил ≤ 75% байх ёстой.
+ */
+import Icon from './product/Icon.astro';
+import type { CompareSlug } from '../data/compare';
+
+interface Props { current?: CompareSlug; id?: string }
+const { current, id = 'humidity' } = Astro.props;
+
+const picks: { slug: CompareSlug; name: string; tag: string; level: 'best' | 'ok' | 'no'; text: string }[] = [
+  { slug: 'eco-comfort-plus', name: 'ECO-Comfort Plus', tag: 'Хамгийн тохиромжтой', level: 'best',
+    text: 'Өрөөний чийглэг агаарыг гаргаж, гаднаас хуурай агаар оруулна. Дулаанаа алдахгүй тул өвөлжин тасралтгүй ажиллуулж болно. Цонх цантдаг өрөө бүрт тохирно.' },
+  { slug: 'av-ew8', name: 'AV-EW8', tag: 'Тусална', level: 'ok',
+    text: 'Гаднаас хуурай агаар оруулж, дулаацуулна. Харин агаар гаргадаггүй тул угаалгын өрөө, гал тогооны сэнстэй хамт ажиллуулбал үр дүнтэй.' },
+  { slug: 'av-ew15', name: 'AV-EW15', tag: 'Энэ асуудалд тохиромжгүй', level: 'no',
+    text: 'Агаар гаргадаггүй, өрөөний чийгшил 75%-аас бага байх ёстой гэж үйлдвэрлэгч заасан. Утаа, тоосноос хамгаалахад зориулагдсан.' },
+];
+---
+<section id={id} class="hg">
+  <div class="wrap">
+    <div class="rv over">ЦОНХ ЦАНТАХ · ЧИЙГШИЛ</div>
+    <h2 class="rv">Цонх цантаж, булан мөстөж байна уу?</h2>
+    <p class="rv2 lead">Монголд олон айлд өвөл цонх цантаж, хананы булан мөстөж, хавар нь хар мөөгөнцөр үүсдэг. Шалтгаан нь — өрөөн доторх хэт их чийг.</p>
+
+    <div class="scene rv">
+      <figure>
+        <svg viewBox="0 0 320 300" role="img" aria-label="Цантсан цонх: шил бүрхэг, дусал урсаж, доод буланд мөс, хананы буланд мөөгөнцөр">
+          <defs>
+            <linearGradient id="hg-fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4ECEF" stop-opacity=".55"/><stop offset="1" stop-color="#D3DEE3" stop-opacity=".95"/></linearGradient>
+          </defs>
+          <rect x="0" y="0" width="320" height="300" fill="#ECE8DF"/>
+          <rect x="46" y="28" width="228" height="234" rx="6" fill="#FFFFFF"/>
+          <g>
+            <rect x="60" y="42" width="94" height="206" fill="#BFD3DC"/><rect x="166" y="42" width="94" height="206" fill="#BFD3DC"/>
+            <rect x="60" y="42" width="94" height="206" fill="url(#hg-fog)"/><rect x="166" y="42" width="94" height="206" fill="url(#hg-fog)"/>
+          </g>
+          <g fill="#9FB6C0" class="drops">
+            <ellipse cx="80" cy="96" rx="3" ry="4.5"/><ellipse cx="118" cy="130" rx="2.6" ry="4"/><ellipse cx="138" cy="84" rx="2.2" ry="3.4"/>
+            <ellipse cx="96" cy="176" rx="3" ry="4.6"/><ellipse cx="188" cy="112" rx="2.6" ry="4"/><ellipse cx="226" cy="150" rx="3.2" ry="4.8"/>
+            <ellipse cx="244" cy="92" rx="2.2" ry="3.4"/><ellipse cx="206" cy="196" rx="2.8" ry="4.2"/>
+          </g>
+          <g stroke="#A9BEC7" stroke-width="2" fill="none" stroke-linecap="round">
+            <path d="M80 100v34"/><path d="M226 155v40"/><path d="M118 134v22"/>
+          </g>
+          <path d="M60 248 L60 214 Q78 226 96 238 L118 248 Z" fill="#FFFFFF" opacity=".95"/>
+          <path d="M260 248 L260 220 Q242 230 226 240 L206 248 Z" fill="#FFFFFF" opacity=".95"/>
+          <path d="M154 248 L154 232 L140 248 Z M166 248 L166 230 L182 248Z" fill="#FFFFFF" opacity=".9"/>
+          <rect x="154" y="42" width="12" height="206" fill="#FFFFFF"/>
+          <g fill="#3C4A3F" opacity=".75">
+            <circle cx="22" cy="268" r="6"/><circle cx="12" cy="282" r="4"/><circle cx="30" cy="285" r="3.4"/><circle cx="18" cy="254" r="3"/><circle cx="34" cy="272" r="2.4"/>
+            <circle cx="300" cy="18" r="5"/><circle cx="310" cy="30" r="3.4"/><circle cx="292" cy="32" r="2.6"/>
+          </g>
+          <rect x="34" y="262" width="252" height="10" rx="3" fill="#D9D4C7"/>
+        </svg>
+        <figcaption><span class="bad">Чийгшил ~75%</span> Агааржуулалтгүй өрөө</figcaption>
+      </figure>
+      <div class="arrow" aria-hidden="true">→</div>
+      <figure>
+        <svg viewBox="0 0 320 300" role="img" aria-label="Тунгалаг цонх: гадаа цастай байгаль харагдана, дусал, мөс, мөөгөнцөр байхгүй">
+          <rect x="0" y="0" width="320" height="300" fill="#F6F4EE"/>
+          <rect x="46" y="28" width="228" height="234" rx="6" fill="#FFFFFF"/>
+          <rect x="60" y="42" width="94" height="206" fill="#CFE3EE"/><rect x="166" y="42" width="94" height="206" fill="#CFE3EE"/>
+          <path d="M60 200 Q100 176 154 196 L154 248 L60 248Z" fill="#FFFFFF"/>
+          <path d="M166 192 Q214 170 260 198 L260 248 L166 248Z" fill="#FFFFFF"/>
+          <g fill="#12302A" opacity=".55">
+            <path d="M88 196 l10 -30 l10 30z"/><path d="M118 192 l8 -22 l8 22z"/><path d="M214 186 l12 -36 l12 36z"/>
+          </g>
+          <circle cx="232" cy="74" r="12" fill="#E9A23B" opacity=".9"/>
+          <rect x="154" y="42" width="12" height="206" fill="#FFFFFF"/>
+          <rect x="34" y="262" width="252" height="10" rx="3" fill="#D9D4C7"/>
+        </svg>
+        <figcaption><span class="good">Чийгшил ~45%</span> Тогтмол агааржуулалттай</figcaption>
+      </figure>
+    </div>
+    <p class="fig-note">Зураг, тоо нь жишээ.</p>
+
+    <ol class="why">
+      <li class="rv"><span class="n">1</span><div><h3>Өрөөнд чийг хуримтлагдана</h3><p>Хоол хийх, угаасан хувцас хатаах, усанд орох, тэр ч бүү хэл амьсгалснаас өрөөнд өдөр бүр хэдэн литр ус уур болж ялгардаг.</p></div></li>
+      <li class="rv2"><span class="n">2</span><div><h3>Хүйтэн гадаргууд ус болно</h3><p>Чийглэг дулаан агаар хүйтэн цонх, хананы буланд хүрэхэд ус болж, хүйтнээр мөс болно.</p></div></li>
+      <li class="rv3"><span class="n">3</span><div><h3>Мөөгөнцөр үүснэ</h3><p>Удаан чийгтэй байсан булан, хананд мөөгөнцөр ургадаг. Энэ нь амьсгалын замд хортой.</p></div></li>
+    </ol>
+
+    <div class="fix rv">
+      <span class="fx"><Icon name="air" size={30} /></span>
+      <div>
+        <h3>Шийдэл: чийглэг агаарыг гаргаж, хуурай агаар оруулах</h3>
+        <p>Өвлийн гаднах агаар маш хуурай. Түүнийг оруулж дулаацуулахад өрөөний чийг буурна. Харин өрөөний чийглэг агаарыг байнга гаргаж байх нь хамгийн чухал.</p>
+      </div>
+    </div>
+
+    <h3 class="pick-title rv">Аль нь илүү тохирох вэ?</h3>
+    <div class="picks">
+      {picks.map((p, i) => (
+        <a href={`/${p.slug}/`} class:list={['pick lift', p.level, `rv${i ? i + 1 : ''}`, { cur: p.slug === current }]}>
+          <span class="tag">{p.level === 'best' && '★ '}{p.tag}</span>
+          <span class="name">{p.name}{p.slug === current && <small> · энэ хуудас</small>}</span>
+          <span class="txt">{p.text}</span>
+        </a>
+      ))}
+    </div>
+    <p class="tip">Өрөөний чийгшлийг ихэвчлэн 40–60% байлгахыг зөвлөдөг. Цонх цантах нь цонх, хананы дулаалгатай ч холбоотой тул суурилуулахаас өмнө манай мэргэжилтэн газар дээр нь үзэж зөвлөнө.</p>
+  </div>
+</section>
+
+<style>
+  .hg { padding: 160px 24px 0; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .over { font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--sun-ink); }
+  h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.03em; margin: 20px 0 0; max-width: 900px; }
+  .lead { font-size: clamp(19px, 1.7vw, 23px); line-height: 1.6; color: var(--ink-muted); margin: 22px 0 0; max-width: 820px; }
+
+  .scene { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 48px; flex-wrap: wrap; }
+  figure { margin: 0; flex: 1 1 280px; max-width: 420px; }
+  figure svg { width: 100%; height: auto; display: block; border-radius: 28px; border: 1px solid var(--line-soft); }
+  figcaption { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; font-size: 18px; font-weight: 500; }
+  .bad, .good { font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; }
+  .bad { background: var(--surface-sunk); color: var(--ink); }
+  .good { background: var(--brand-tint); color: var(--brand); }
+  .arrow { font-family: var(--font-display); font-size: 44px; color: var(--sun-ink); }
+  .fig-note { text-align: center; font-size: 13px; color: var(--ink-muted); margin: 12px 0 0; }
+  .drops { animation: drip 6s ease-in infinite; }
+  @keyframes drip { 0%, 60% { transform: translateY(0); } 100% { transform: translateY(10px); opacity: .6; } }
+  @media (prefers-reduced-motion: reduce) { .drops { animation: none; } }
+
+  .why { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  .why li { display: flex; gap: 18px; background: #FFFFFF; border: 1px solid var(--line-soft); border-radius: 28px; padding: 28px; }
+  .n { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: #FFFFFF; font-family: var(--font-display); font-weight: 700; font-size: 20px; display: inline-flex; align-items: center; justify-content: center; }
+  h3 { font-family: var(--font-display); font-size: 23px; letter-spacing: -.015em; margin: 6px 0 8px; }
+  .why p, .fix p { font-size: 18px; line-height: 1.6; color: var(--ink-muted); margin: 0; }
+
+  .fix { display: flex; gap: 20px; align-items: flex-start; margin-top: 16px; background: var(--brand); color: #FFFFFF; border-radius: 28px; padding: 32px; }
+  .fix p { color: var(--on-brand-muted); }
+  .fx { flex: none; width: 60px; height: 60px; border-radius: 18px; background: var(--sun); color: var(--brand); display: inline-flex; align-items: center; justify-content: center; }
+
+  .pick-title { font-size: clamp(26px, 2.6vw, 34px); margin: 64px 0 20px; }
+  .picks { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .pick { display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid var(--line-soft); border-radius: 28px; padding: 28px; text-decoration: none; color: var(--ink); }
+  .pick.best { border: 2px solid var(--brand); }
+  .pick.no { background: var(--surface-sunk); border-color: var(--surface-sunk); }
+  .pick.cur { box-shadow: 0 0 0 4px var(--brand-tint); }
+  .tag { align-self: flex-start; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+  .best .tag { background: var(--brand); color: #FFFFFF; }
+  .ok .tag { background: var(--brand-tint); color: var(--brand); }
+  .no .tag { background: #FFFFFF; color: var(--ink-muted); }
+  .name { font-family: var(--font-display); font-weight: 700; font-size: 28px; letter-spacing: -.02em; }
+  .name small { font-family: var(--font-sans); font-size: 14px; font-weight: 500; color: var(--ink-muted); letter-spacing: 0; }
+  .txt { font-size: 18px; line-height: 1.6; color: var(--ink-muted); }
+  .tip { font-size: 16px; line-height: 1.6; color: var(--ink-muted); margin: 20px 0 0; max-width: 900px; }
+  @media (max-width: 720px) { .arrow { transform: rotate(90deg); } }
+</style>

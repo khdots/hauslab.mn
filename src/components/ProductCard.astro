@@ -11,10 +11,14 @@ const { product, variant = 'rail' } = Astro.props;
 const { name, card } = product.data;
 const href = `/${product.id}/`;
 const pos = card.image.position ?? '50% 30%';
+const isSvg = card.image.src.format === 'svg';
+const fitStyle = card.image.fit === 'contain'
+  ? 'width: 100%; height: 100%; object-fit: contain; padding: 8%; display: block; background: var(--brand-tint)'
+  : `width: 100%; height: 100%; object-fit: cover; object-position: ${pos}; display: block`;
 ---
 {variant === 'rail' ? (
   <a class="lift" href={href} style="flex: 0 0 360px; display: flex; flex-direction: column; background: #FFFFFF; border-radius: 28px; overflow: hidden; text-decoration: none; color: var(--ink); border: 1px solid var(--line-soft)">
-    <div style="aspect-ratio: 4 / 3; overflow: hidden"><Image class="cimg" src={card.image.src} alt={card.image.alt} widths={[360, 720, 1080]} sizes="360px" style={`width: 100%; height: 100%; object-fit: cover; object-position: ${pos}; display: block`} /></div>
+    <div style="aspect-ratio: 4 / 3; overflow: hidden"><Image class="cimg" src={card.image.src} alt={card.image.alt} {...(isSvg ? {} : { widths: [360, 720, 1080], sizes: '360px' })} style={fitStyle} /></div>
     <div style="padding: 26px 26px 30px; display: flex; flex-direction: column; gap: 8px">
       <div style="display: flex; gap: 8px; align-items: center">
         <span style="font-size: 12px; font-weight: 600; letter-spacing: .1em; color: var(--ink-muted)">{card.model}</span>
@@ -27,7 +31,7 @@ const pos = card.image.position ?? '50% 30%';
   </a>
 ) : (
   <a class="lift" href={href} style="display: flex; flex-direction: column; background: #FFFFFF; border-radius: 24px; overflow: hidden; text-decoration: none; color: var(--ink); border: 1px solid var(--line-soft)">
-    <div style="aspect-ratio: 16 / 10; overflow: hidden"><Image class="cimg" src={card.image.src} alt={card.image.alt} widths={[400, 800]} sizes="(min-width: 1280px) 300px, 90vw" style={`width: 100%; height: 100%; object-fit: cover; object-position: ${pos}; display: block`} /></div>
+    <div style="aspect-ratio: 16 / 10; overflow: hidden"><Image class="cimg" src={card.image.src} alt={card.image.alt} {...(isSvg ? {} : { widths: [400, 800], sizes: '(min-width: 1280px) 300px, 90vw' })} style={fitStyle} /></div>
     <div style="padding: 20px 22px 24px; display: flex; flex-direction: column; gap: 6px">
       <span style="font-family: var(--font-display); font-size: 22px; font-weight: 700">{name}</span>
       <span style="font-size: 14px; color: var(--ink-muted)">{card.short}</span>

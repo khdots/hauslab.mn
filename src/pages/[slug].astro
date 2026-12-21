@@ -13,6 +13,15 @@ import StickyList from '../components/product/StickyList.astro';
 import Facts from '../components/product/Facts.astro';
 import Specs from '../components/product/Specs.astro';
 import Explode from '../components/product/Explode.astro';
+import Intro from '../components/product/Intro.astro';
+import Flow from '../components/product/Flow.astro';
+import Cabinet from '../components/product/Cabinet.astro';
+import Faq from '../components/product/Faq.astro';
+import CompareTable from '../components/CompareTable.astro';
+import HumidityGuide from '../components/HumidityGuide.astro';
+import VideoSection from '../components/VideoSection.astro';
+import { videosFor } from '../lib/videos';
+import type { CompareSlug } from '../data/compare';
 import type { Product } from '../components/product/types';
 
 export async function getStaticPaths() {
@@ -27,26 +36,36 @@ interface Props { product: Product; others: Product[] }
 const { product, others } = Astro.props;
 const p = product.data;
 
-// sub-nav: `nav` тэмдэглэсэн хэсгүүд + үзүүлэлт
-const subnav = [
-  ...p.sections.flatMap((s) => (s.nav ? [s.nav] : [])),
-  { id: 'specs', label: 'Үзүүлэлт' },
-];
+// data/product-videos.xlsx-ийн бичлэгүүд — эхний хэсгийн (танилцуулга) дараа гарна
+const videos = await videosFor(product.id);
+
+// sub-nav: `nav` тэмдэглэсэн хэсгүүд (+ бичлэг) + үзүүлэлт
+const navs = p.sections.flatMap((s) => (s.nav ? [s.nav] : []));
+if (videos.length) navs.splice(1, 0, { id: 'video', label: 'Бичлэг' });
+const subnav = [...navs, { id: 'specs', label: 'Үзүүлэлт' }];
 ---
 <Base title={`${p.name} — TAC TAC`} description={p.description} ogImage={p.hero.image.src.src}>
   <Header variant="product" productName={p.name} subnav={subnav} />
 
   <ProductHero product={p} />
 
-  {p.sections.map((s) => {
-    switch (s.type) {
+  {p.sections.map((s, idx) => {
+    const after = idx === 0 ? <VideoSection videos={videos} /> : null;
+    const el = (() => { switch (s.type) {
       case 'band': return <Band section={s} />;
       case 'split': return <Split section={s} />;
       case 'tiles': return <Tiles section={s} />;
       case 'list': return <StickyList section={s} />;
       case 'facts': return <Facts section={s} />;
       case 'explode': return <Explode section={s} />;
-    }
+      case 'intro': return <Intro section={s} />;
+      case 'flow': return <Flow section={s} />;
+      case 'cabinet': return <Cabinet section={s} />;
+      case 'faq': return <Faq section={s} />;
+      case 'humidity': return <HumidityGuide id={s.nav?.id} current={product.id as CompareSlug} />;
+      case 'compare': return <CompareTable id={s.nav?.id} current={product.id as CompareSlug} title={s.title} text={s.text} full={false} />;
+    } })();
+    return <>{el}{after}</>;
   })}
 
   <Specs specs={p.specs} />

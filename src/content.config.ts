@@ -19,6 +19,8 @@ function productSchema(image: ImageFn) {
     alt: z.string(),
     /** object-position, жишээ нь "50% 30%" */
     position: z.string().optional(),
+    /** contain — бүтээгдэхүүний зураг/схемийг тайрахгүй, бүтнээр нь харуулна */
+    fit: z.enum(['cover', 'contain']).default('cover'),
   });
 
   const navAnchor = z.object({ id: z.string(), label: z.string() });
@@ -124,7 +126,80 @@ function productSchema(image: ImageFn) {
     nav: navAnchor.optional(),
   });
 
-  const section = z.discriminatedUnion('type', [band, split, tiles, list, facts, explode]);
+  /**
+   * «Энэ юу вэ?» — энгийн хэлээр товч тайлбар (ахмад настан ч ойлгохоор).
+   * 3–4 том тоо + хэнд тохирох + анхаарах зүйл.
+   */
+  const intro = z.object({
+    type: z.literal('intro'),
+    title: z.string(),
+    text: z.string(),
+    points: z.array(z.object({
+      /** src/components/product/Icon.astro доторх нэр */
+      icon: z.string(),
+      value: z.string(),
+      label: z.string(),
+    })).min(2).max(4),
+    goodFor: z.array(z.string()).min(1),
+    note: z.object({ title: z.string(), text: z.string() }).optional(),
+    nav: navAnchor.optional(),
+  });
+
+  /**
+   * Агаарын зам (гүйлгэлтээр): хажуугаас харсан зураг дээр агаар гаднаас орж,
+   * шүүгдэж, халж, өрөөнд орохыг алхам алхмаар харуулна.
+   * x, y нь зургийн %. Агаар `from`-оос `to` руу урсана.
+   */
+  const flow = z.object({
+    type: z.literal('flow'),
+    overline: z.string(),
+    title: z.string(),
+    image: z.object({ src: image(), alt: z.string() }),
+    duct: z.object({ y: z.number(), from: z.number(), to: z.number() }),
+    stations: z.array(z.object({
+      x: z.number(),
+      tone: z.enum(['cold', 'clean', 'warm', 'room']),
+      key: z.string(),
+      title: z.string(),
+      text: z.string(),
+    })).min(2),
+    nav: navAnchor.optional(),
+  });
+
+  /** 3D шүүгээ (CSS): гүйлгэхэд эргэж, хаалга нээгдэж, шүүлтүүрүүд нэг нэгээрээ гарна */
+  const cabinet = z.object({
+    type: z.literal('cabinet'),
+    overline: z.string(),
+    title: z.string(),
+    steps: z.array(z.object({
+      part: z.enum(['display', 'primary', 'carbon', 'hepa', 'heater', 'air']),
+      key: z.string(),
+      title: z.string(),
+      text: z.string(),
+    })).min(2),
+    nav: navAnchor.optional(),
+  });
+
+  /** Гурван төхөөрөмжийн харьцуулалт (өгөгдөл: src/data/compare.ts) */
+  const compare = z.object({
+    type: z.literal('compare'),
+    title: z.string().default('Аль нь танд тохирох вэ?'),
+    text: z.string().optional(),
+    nav: navAnchor.optional(),
+  });
+
+  /** Түгээмэл асуулт */
+  const faq = z.object({
+    type: z.literal('faq'),
+    title: z.string().default('Түгээмэл асуулт'),
+    items: z.array(z.object({ q: z.string(), a: z.string() })).min(1),
+    nav: navAnchor.optional(),
+  });
+
+  /** «Цонх цантах, чийгшил» — 3 төхөөрөмжөөс алийг нь сонгох зөвлөгөө (HumidityGuide.astro) */
+  const humidity = z.object({ type: z.literal('humidity'), nav: navAnchor.optional() });
+
+  const section = z.discriminatedUnion('type', [band, split, tiles, list, facts, explode, intro, flow, cabinet, compare, faq, humidity]);
 
   return z.object({
       name: z.string(),

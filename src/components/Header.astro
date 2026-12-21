@@ -16,12 +16,14 @@ const links = home
       { href: '#solutions', label: 'Шийдлүүд' },
       { href: '#products', label: 'Бүтээгдэхүүн' },
       { href: '#how', label: 'Хэрхэн ажилладаг' },
+      { href: '/compare/', label: 'Харьцуулах' },
       { href: '#process', label: 'Үйлчилгээ' },
       { href: '#contact', label: 'Холбоо барих' },
     ]
   : [
       { href: `${p}#solutions`, label: 'Шийдлүүд' },
       { href: `${p}#products`, label: 'Бүтээгдэхүүн' },
+      { href: '/compare/', label: 'Харьцуулах' },
       { href: `${p}#process`, label: 'Үйлчилгээ' },
       { href: '#contact', label: 'Холбоо барих' },
     ];
@@ -39,7 +41,7 @@ const links = home
   </div>
   {productName && (
     <div style="border-top: 1px solid rgba(19,32,28,.06)">
-      <div style="max-width: 1280px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 14px">
+      <div class="subnav" style="max-width: 1280px; margin: 0 auto; padding: 10px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 14px">
         <span style="font-family: var(--font-display); font-weight: 700; font-size: 17px; margin-right: auto">{productName}</span>
         {subnav.map((s) => <a class="navlink" href={`#${s.id}`}>{s.label}</a>)}
       </div>

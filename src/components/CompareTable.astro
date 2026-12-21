@@ -1,0 +1,101 @@
+---
+/**
+ * Гурван дулаацуулагчтай агааржуулагчийн харьцуулалт.
+ * `current` өгвөл тухайн бүтээгдэхүүний багана тодорч харагдана.
+ */
+import { compareProducts, compareRows, type CompareSlug } from '../data/compare';
+
+interface Props {
+  current?: CompareSlug;
+  title?: string;
+  text?: string;
+  /** false бол зөвхөн гол 6 мөр + «Бүтэн харьцуулалт» линк */
+  full?: boolean;
+  id?: string;
+}
+const { current, title = 'Аль нь танд тохирох вэ?', text, full = true, id } = Astro.props;
+const rows = full ? compareRows : compareRows.filter((r) => ['Өрөөний хэмжээ', 'Дулаан хэмнэлт', 'Халаагуур', 'Гадна хамгийн хүйтэн', 'Цонх цантах, чийгшил ихтэй өрөөнд', 'Шүүлтүүр', 'Дуу чимээ'].includes(r.label));
+---
+<section id={id} class="cmp">
+  <div class="wrap">
+    <div class="rv over">ХАРЬЦУУЛАЛТ</div>
+    <h2 class="rv">{title}</h2>
+    {text && <p class="rv2 lead">{text}</p>}
+
+    <div class="cards">
+      {compareProducts.map((p) => (
+        <a href={`/${p.slug}/`} class:list={['card lift', { on: p.slug === current }]} aria-current={p.slug === current ? 'page' : undefined}>
+          <span class="kind">{p.kind}</span>
+          <span class="name">{p.name}</span>
+          <span class="best">{p.bestFor}</span>
+          <ul>{p.why.map((w) => <li>{w}</li>)}</ul>
+          <span class="more">{p.slug === current ? 'Та энэ хуудсанд байна' : 'Дэлгэрэнгүй үзэх'} {p.slug !== current && <span class="arrow">→</span>}</span>
+        </a>
+      ))}
+    </div>
+
+    <div class="table" role="table" aria-label="Гурван төхөөрөмжийн харьцуулалт">
+      <div class="row head" role="row">
+        <div role="columnheader" class="lab"><span class="sr">Үзүүлэлт</span></div>
+        {compareProducts.map((p) => <div role="columnheader" class:list={['cell', { on: p.slug === current }]}>{p.name}</div>)}
+      </div>
+      {rows.map((r) => (
+        <div class="row" role="row">
+          <div role="rowheader" class="lab">{r.label}{r.hint && <small>{r.hint}</small>}</div>
+          {compareProducts.map((p) => (
+            <div role="cell" class:list={['cell', { on: p.slug === current, good: r.good?.includes(p.slug) }]}>
+              {r.good?.includes(p.slug) && <span class="badge" aria-label="давуу тал">✓</span>}{r.values[p.slug]}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+    {!full && <a class="all" href="/compare/">Бүтэн харьцуулалт үзэх <span class="arrow">→</span></a>}
+    <p class="src">✓ — гурвын дундаас давуу тал. Эх сурвалж: Airwoods брошур, каталог, гарын авлага.</p>
+  </div>
+</section>
+
+<style>
+  .cmp { padding: 160px 24px 0; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .over { font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--sun-ink); }
+  h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.03em; margin: 20px 0 0; }
+  .lead { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.6; color: var(--ink-muted); margin: 20px 0 0; max-width: 760px; }
+
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 48px; }
+  .card { display: flex; flex-direction: column; gap: 10px; background: #FFFFFF; border: 1px solid var(--line-soft); border-radius: 28px; padding: 30px 28px; text-decoration: none; color: var(--ink); }
+  .card.on { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+  .kind { font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--ink-muted); text-transform: uppercase; }
+  .card.on .kind { color: var(--on-brand-subtle); }
+  .name { font-family: var(--font-display); font-weight: 700; font-size: 30px; letter-spacing: -.02em; }
+  .best { font-size: 19px; line-height: 1.5; font-weight: 600; }
+  .card ul { margin: 6px 0 0; padding: 0 0 0 20px; display: grid; gap: 6px; font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
+  .card.on ul { color: var(--on-brand-muted); }
+  .more { margin-top: auto; padding-top: 12px; font-size: 16px; font-weight: 600; color: var(--brand); }
+  .card.on .more { color: var(--sun); }
+
+  .table { margin-top: 40px; border-top: 1px solid var(--ink); }
+  .row { display: grid; grid-template-columns: minmax(160px, 1.1fr) repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--line); }
+  .head { position: sticky; top: var(--sticky-top, 104px); z-index: 2; background: var(--paper); border-bottom: 1px solid var(--ink); }
+  .head .cell { font-family: var(--font-display); font-weight: 700; font-size: 20px; }
+  .lab { padding: 20px 16px 20px 0; font-size: 17px; color: var(--ink-muted); }
+  .lab small { display: block; font-size: 14px; margin-top: 4px; color: var(--ink-muted); opacity: .85; }
+  .cell { padding: 20px 16px; font-size: 18px; line-height: 1.45; font-weight: 500; }
+  .cell.on { background: rgba(220, 231, 225, .55); }
+  .badge { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--brand); color: #FFFFFF; font-size: 13px; font-weight: 700; margin-right: 8px; vertical-align: 2px; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .all { display: inline-block; margin-top: 24px; font-size: 17px; font-weight: 600; color: var(--brand); text-decoration: none; }
+  .all:hover .arrow { transform: translateX(4px); }
+  .src { font-size: 14px; color: var(--ink-muted); margin: 16px 0 0; }
+
+  /* Утас: үзүүлэлтийн нэр бүтэн мөр, доор нь 3 утга */
+  @media (max-width: 760px) {
+    .row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .lab { grid-column: 1 / -1; padding: 18px 0 4px; font-weight: 600; color: var(--ink); }
+    .head .lab { display: none; }
+    .head { top: var(--sticky-top-sm, 118px); }
+    .head .cell { font-size: 15px; padding: 12px 8px; }
+    .cell { font-size: 15px; padding: 8px 8px 18px; }
+    .badge { width: 18px; height: 18px; font-size: 11px; margin-right: 4px; }
+  }
+</style>

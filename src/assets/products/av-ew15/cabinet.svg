@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 900" width="760" height="900">
+  <!-- AV-EW15 — гарын авлагын хэмжээгээр (600×350×170 мм) зурсан схем зураг -->
+  <defs>
+    <linearGradient id="front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset=".55" stop-color="#F3F3F1"/>
+      <stop offset="1" stop-color="#E2E2DE"/>
+    </linearGradient>
+    <linearGradient id="side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#D9D9D5"/>
+      <stop offset="1" stop-color="#C4C4BF"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#3A3F3D"/>
+      <stop offset="1" stop-color="#2A2E2C"/>
+    </linearGradient>
+    <pattern id="grille" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="skewX(-40)">
+      <rect width="9" height="9" fill="url(#top)"/>
+      <circle cx="4.5" cy="4.5" r="1.9" fill="#121514"/>
+    </pattern>
+    <radialGradient id="disp" cx=".45" cy=".4" r=".7">
+      <stop offset="0" stop-color="#26302D"/>
+      <stop offset="1" stop-color="#0E1311"/>
+    </radialGradient>
+    <radialGradient id="shadow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#13201C" stop-opacity=".28"/>
+      <stop offset="1" stop-color="#13201C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <ellipse cx="380" cy="842" rx="300" ry="34" fill="url(#shadow)"/>
+
+  <!-- баруун хажуу (гүн 170 мм) -->
+  <path d="M543 128 L655 60 Q668 52 668 68 L668 712 Q668 726 656 734 L543 806 Z" fill="url(#side)"/>
+  <!-- хажуугийн мэдрэгчийн нүхнүүд -->
+  <g fill="#9C9C96">
+    <circle cx="606" cy="430" r="2.6"/><circle cx="614" cy="425" r="2.6"/><circle cx="622" cy="420" r="2.6"/>
+    <circle cx="606" cy="440" r="2.6"/><circle cx="614" cy="435" r="2.6"/><circle cx="622" cy="430" r="2.6"/>
+    <circle cx="606" cy="450" r="2.6"/><circle cx="614" cy="445" r="2.6"/><circle cx="622" cy="440" r="2.6"/>
+  </g>
+  <!-- дээд тал: агаар гарах тор -->
+  <path d="M120 128 Q120 112 136 104 L232 48 Q246 40 262 40 L652 40 Q672 40 660 56 L543 128 Z" fill="url(#grille)"/>
+  <path d="M120 128 L543 128 L660 56" fill="none" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="2"/>
+
+  <!-- урд тал (350 × 600 мм) -->
+  <rect x="96" y="120" width="460" height="690" rx="34" fill="url(#front)"/>
+  <rect x="96" y="120" width="460" height="690" rx="34" fill="none" stroke="#D2D2CD" stroke-width="2"/>
+  <rect x="150" y="130" width="90" height="670" fill="url(#sheen)" opacity=".6"/>
+
+  <!-- мэдрэгчтэй дугуй дэлгэц -->
+  <circle cx="452" cy="690" r="62" fill="url(#disp)"/>
+  <circle cx="452" cy="690" r="62" fill="none" stroke="#3B4542" stroke-width="2"/>
+  <g font-family="Inter, Arial, sans-serif" fill="#7CE0B2" text-anchor="middle">
+    <text x="452" y="668" font-size="11" fill="#8FA19B">PM2.5</text>
+    <text x="452" y="694" font-size="26" font-weight="700">12</text>
+    <text x="452" y="712" font-size="10" fill="#8FA19B">CO₂ 520 · 22°C</text>
+  </g>
+  <g fill="none" stroke="#6E7C77" stroke-width="2">
+    <circle cx="424" cy="732" r="7"/><circle cx="444" cy="736" r="7"/><circle cx="464" cy="736" r="7"/><circle cx="482" cy="732" r="7"/>
+  </g>
+</svg>

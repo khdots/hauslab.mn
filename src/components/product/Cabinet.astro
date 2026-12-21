@@ -1,0 +1,202 @@
+---
+/**
+ * 3D шүүгээ (зөвхөн CSS 3D + бага JS). AV-EW15-ийн гарын авлагын хэмжээ, бүтцээр:
+ * 600×350×170 мм, дээд талд H13 HEPA, доод талд нүүрсэн + анхан шатны шүүлтүүр, урд талд дугуй дэлгэц.
+ * Гүйлгэхэд: эргэнэ → дэлгэц томорно → хаалга нээгдэнэ → шүүлтүүр нэг нэгээрээ гарч ирнэ.
+ * JS-гүй / reduced-motion үед: хагас нээлттэй статик загвар + бүх тайлбар.
+ */
+import type { SectionOf } from './types';
+interface Props { section: SectionOf<'cabinet'> }
+const { section: s } = Astro.props;
+---
+<section id={s.nav?.id} class="cb" data-cabinet>
+  <div class="sticky">
+    <div class="head">
+      <div class="over">{s.overline}</div>
+      <h2>{s.title}</h2>
+    </div>
+
+    <div class="view">
+      <div class="scene">
+        <div class="box">
+          <div class="f back"></div>
+          <div class="f left"></div>
+          <div class="f right"><span class="vent"></span></div>
+          <div class="f top"></div>
+          <div class="f bottom"></div>
+          <div class="slab hepa" data-part="hepa"><i>H13 HEPA</i></div>
+          <div class="slab carbon" data-part="carbon"><i>Нүүрс</i></div>
+          <div class="slab primary" data-part="primary"><i>Анхан шатны</i></div>
+          <div class="door">
+            <div class="dfront">
+              <div class="disp" data-part="display">
+                <span class="t">PM2.5</span><b>12</b><span class="t">CO₂ 520 · 22°C</span>
+              </div>
+            </div>
+            <div class="dback"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" aria-hidden="true">
+        <div class="ring">
+          <div class="row"><span class="dot good"></span>TVOC</div>
+          <div class="big"><b>12</b><small>PM2.5 · мкг/м³</small></div>
+          <div class="row2"><span>CO₂ <b>520</b> ppm</span></div>
+          <div class="row2"><span>Темп. <b>22</b>°C</span><span>Чийг <b>45</b>%</span></div>
+        </div>
+        <p>Дэлгэцийн жишээ</p>
+      </div>
+    </div>
+
+    <ol class="steps">
+      {s.steps.map((st) => (
+        <li data-part={st.part}>
+          <div class="key">{st.key}</div>
+          <h3>{st.title}</h3>
+          <p>{st.text}</p>
+        </li>
+      ))}
+    </ol>
+    <div class="dots" aria-hidden="true">{s.steps.map(() => <span></span>)}</div>
+  </div>
+</section>
+
+<style>
+  /* хэмжээ: 350 × 600 × 170 мм → 210 × 360 × 102 px (×--k) */
+  .cb { --W: 210px; --H: 360px; --D: 102px; --k: 1; --ry: -28deg; --rx: -6deg; --door: -8deg;
+        background: #FFFFFF; border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); margin-top: 160px; padding: 120px 24px; overflow: clip; }
+  .sticky { max-width: 1280px; margin: 0 auto; }
+  .head { text-align: center; }
+  .over { font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--sun-ink); }
+  h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(28px, 3.6vw, 52px); line-height: 1.06; letter-spacing: -.03em; margin: 14px auto 0; max-width: 860px; }
+
+  .view { position: relative; display: flex; justify-content: center; align-items: center; gap: 40px; flex-wrap: wrap; margin-top: 40px; }
+  .scene { width: calc(460px * var(--k)); height: calc(470px * var(--k)); perspective: 1500px; position: relative; }
+  .box { position: absolute; left: 50%; top: 50%; width: var(--W); height: var(--H); margin: calc(var(--H) / -2) 0 0 calc(var(--W) / -2);
+         transform-style: preserve-3d; transform: scale(var(--k)) rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .08s linear; }
+  .f, .slab, .door, .dfront, .dback { position: absolute; }
+  .f { backface-visibility: visible; }
+  .back { inset: 0; transform: translateZ(calc(var(--D) / -2)); background: linear-gradient(180deg, #E4E3DE, #D6D5CF); border-radius: 14px; }
+  .left, .right { top: 0; height: var(--H); width: var(--D); left: calc((var(--W) - var(--D)) / 2); background: linear-gradient(180deg, #D4D3CD, #C2C1BB); border-radius: 10px; }
+  .left { transform: rotateY(-90deg) translateZ(calc(var(--W) / 2)); }
+  .right { transform: rotateY(90deg) translateZ(calc(var(--W) / 2)); }
+  .vent { position: absolute; left: 34%; top: 36%; width: 30%; height: 9%; background: radial-gradient(circle, #8E8D87 1.4px, transparent 1.6px) 0 0 / 7px 7px; }
+  .top, .bottom { left: 0; width: var(--W); height: var(--D); top: calc((var(--H) - var(--D)) / 2); border-radius: 10px; }
+  .top { transform: rotateX(90deg) translateZ(calc(var(--H) / 2)); background: radial-gradient(circle, #111514 1.6px, transparent 1.9px) 0 0 / 7px 7px, #2E3331; }
+  .bottom { transform: rotateX(-90deg) translateZ(calc(var(--H) / 2)); background: #BDBCB6; }
+
+  /* шүүлтүүрүүд (гарын авлага: дээд — H13, доод — нүүрс + анхан шатны) */
+  .slab { left: 12px; width: calc(var(--W) - 24px); border-radius: 6px; transform: translateZ(calc(var(--D) / -2 + 26px)); transition: transform .7s var(--ease), opacity .5s, box-shadow .5s;
+          display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 18px -10px rgba(0,0,0,.45); }
+  .slab i { font-style: normal; font-size: 11px; font-weight: 700; letter-spacing: .06em; padding: 3px 7px; border-radius: 99px; background: rgba(255,255,255,.88); color: var(--brand); opacity: 0; transition: opacity .4s; }
+  .hepa { top: 22px; height: 92px; background: repeating-linear-gradient(90deg, #FFFFFF 0 5px, #DCDCD6 5px 7px); border: 3px solid #1E2321; }
+  .carbon { top: 236px; height: 44px; background: radial-gradient(circle, #555B58 1.2px, transparent 1.5px) 0 0 / 5px 5px, #23282A; }
+  .primary { top: 286px; height: 40px; background: repeating-linear-gradient(45deg, #CFCFC9 0 2px, #EDEDE8 2px 5px), #E5E5E0; border: 2px solid #B8B8B2; }
+  .slab.out { transform: translateZ(calc(var(--D) / 2 + 90px)) scale(1.04); box-shadow: 0 30px 40px -18px rgba(0,0,0,.45); }
+  .slab.out i { opacity: 1; }
+  .slab.dim { opacity: .35; }
+
+  /* хаалга (урд тал) — зүүн ирмэгээрээ нугасладаг */
+  .door { inset: 0; transform-origin: left center; transform-style: preserve-3d; transform: translateZ(calc(var(--D) / 2)) rotateY(var(--door)); transition: transform .08s linear; }
+  .dfront, .dback { inset: 0; border-radius: 18px; backface-visibility: hidden; }
+  .dfront { background: linear-gradient(135deg, #FFFFFF 0%, #F2F2EF 55%, #E3E3DF 100%); box-shadow: inset 0 0 0 1.5px #D0D0CA; }
+  .dback { transform: rotateY(180deg); background: #E8E7E2; box-shadow: inset 0 0 0 1.5px #CFCEC8; }
+  .disp { position: absolute; left: 60%; top: 76%; width: 58px; height: 58px; border-radius: 50%; background: radial-gradient(circle at 45% 40%, #26302D, #0E1311); color: #7CE0B2; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; transition: box-shadow .5s; }
+  .disp b { font-size: 16px; }
+  .disp .t { font-size: 5px; color: #8FA19B; margin: 2px 0; }
+  .disp.on { box-shadow: 0 0 0 5px rgba(233,162,59,.55), 0 0 0 14px rgba(233,162,59,.18); }
+
+  /* том дэлгэцийн самбар (ахмад настанд уншихад хялбар) */
+  .panel { text-align: center; transition: opacity .5s var(--ease), transform .5s var(--ease); }
+  .ring { width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle at 45% 38%, #26302D, #0B100E); color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 30px 60px -30px rgba(19,32,28,.6); }
+  .ring .row { display: flex; align-items: center; gap: 8px; font-size: 14px; letter-spacing: .1em; color: #A9BDB5; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.good { background: #3FCB7E; }
+  .big b { display: block; font-family: var(--font-display); font-size: 72px; line-height: .9; color: #7CE0B2; }
+  .big small { font-size: 13px; color: #A9BDB5; }
+  .row2 { display: flex; gap: 16px; font-size: 16px; color: #C8D6D0; }
+  .row2 b { color: #FFFFFF; font-size: 18px; }
+  .panel p { font-size: 13px; color: var(--ink-muted); margin: 12px 0 0; }
+
+  .steps { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
+  .steps li { border-top: 1px solid var(--ink); padding-top: 18px; }
+  .key { font-family: var(--font-display); font-weight: 700; font-size: 36px; letter-spacing: -.03em; color: var(--sun-ink); line-height: 1; }
+  h3 { font-family: var(--font-display); font-size: 23px; letter-spacing: -.015em; margin: 14px 0 8px; }
+  .steps p { font-size: 18px; line-height: 1.6; color: var(--ink-muted); margin: 0; }
+  .dots { display: none; }
+
+  /* ── идэвхтэй ── */
+  .cb.is-live { padding: 0 24px; height: calc(var(--cb-len, 6.5) * 100svh); }
+  .is-live .sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 116px 0 16px; }
+  .is-live .view { flex-wrap: nowrap; margin-top: clamp(8px, 2vh, 28px); }
+  .is-live .panel { position: absolute; left: calc(50% + 120px * var(--k)); top: 50%; transform: translateY(-50%) scale(.9); opacity: 0; pointer-events: none; }
+  .is-live .panel.on { opacity: 1; transform: translateY(-50%) scale(1); }
+  .is-live .steps { position: relative; display: block; min-height: 170px; margin-top: clamp(8px, 2vh, 28px); }
+  .is-live .steps li { position: absolute; inset: 0 auto auto 50%; width: min(660px, 100%); transform: translate(-50%, 16px); text-align: center; border: 0; padding: 0; opacity: 0; transition: opacity .18s linear, transform .18s linear; }
+  .is-live .steps li.on { opacity: 1; transform: translate(-50%, 0); transition: opacity .45s var(--ease) .16s, transform .45s var(--ease) .16s; }
+  .is-live .dots { display: flex; gap: 8px; justify-content: center; margin-top: 8px; }
+  .dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--line); transition: background .3s, width .3s; }
+  .dots span.on { width: 22px; border-radius: 3px; background: var(--brand); }
+  @media (max-width: 720px) {
+    .is-live .sticky { padding-top: 140px; }
+    .is-live .panel { left: 50%; top: 6%; transform: translateX(-50%) scale(.6); }
+    .is-live .panel.on { transform: translateX(-50%) scale(.78); }
+    .is-live .steps { min-height: 220px; }
+    .key { font-size: 30px; }
+    h3 { font-size: 21px; }
+    .steps p { font-size: 16px; }
+  }
+</style>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = (t: number) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
+  document.querySelectorAll<HTMLElement>('[data-cabinet]').forEach((sec) => {
+    const fit = () => {
+      const k = Math.min(1, (sec.clientWidth - 48) / 470, (innerHeight - 440) / 470);
+      sec.style.setProperty('--k', String(Math.max(0.55, k)));
+    };
+    fit(); addEventListener('resize', fit);
+    if (reduced) { sec.style.setProperty('--door', '-60deg'); return; }
+
+    const steps = [...sec.querySelectorAll<HTMLElement>('.steps li')];
+    const dots = [...sec.querySelectorAll<HTMLElement>('.dots span')];
+    const slabs = [...sec.querySelectorAll<HTMLElement>('.slab')];
+    const disp = sec.querySelector<HTMLElement>('.disp')!;
+    const panel = sec.querySelector<HTMLElement>('.panel')!;
+    const n = steps.length;
+    sec.classList.add('is-live');
+    sec.style.setProperty('--cb-len', String(n + 2));
+
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const r = sec.getBoundingClientRect();
+      const p = clamp(-r.top / (sec.offsetHeight - innerHeight));
+      const i = Math.min(n - 1, Math.floor(clamp((p - 0.06) / 0.9) * n));
+      const part = steps[i].dataset.part!;
+      const isFilter = ['primary', 'carbon', 'hepa'].includes(part);
+      // эргэлт: эхэнд урдаасаа, дараа нь баруун хажуу тал харагдана
+      const spin = ease(clamp(p / 0.2));
+      sec.style.setProperty('--ry', `${-8 - 22 * spin + 6 * Math.sin(p * Math.PI)}deg`);
+      sec.style.setProperty('--rx', `${-4 - 4 * spin}deg`);
+      // хаалга: шүүлтүүрийн алхмуудад нээгдэнэ
+      const firstFilter = steps.findIndex((s) => ['primary', 'carbon', 'hepa'].includes(s.dataset.part!));
+      const openT = firstFilter < 0 ? 0 : ease(clamp(((p - 0.06) / 0.9) * n - (firstFilter - 0.35), 0, 1));
+      sec.style.setProperty('--door', `${-4 - 112 * openT}deg`);
+      slabs.forEach((sl) => {
+        sl.classList.toggle('out', isFilter && sl.dataset.part === part);
+        sl.classList.toggle('dim', isFilter && sl.dataset.part !== part);
+      });
+      disp.classList.toggle('on', part === 'display');
+      panel.classList.toggle('on', part === 'display');
+      steps.forEach((li, k) => li.classList.toggle('on', k === i));
+      dots.forEach((d, k) => d.classList.toggle('on', k === i));
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  });
+</script>

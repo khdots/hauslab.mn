@@ -83,4 +83,6 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offs
 .io .in{opacity:1 !important;transform:none !important}
 
 @media (max-width:860px){.stick{position:static !important}.navlinks{display:none !important}}
+/* утсан дээр бүтээгдэхүүний sub-nav нэг мөрөнд, хэвтээ гүйнэ */
+@media (max-width:860px){.subnav{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.subnav::-webkit-scrollbar{display:none}}
 @media (max-width:640px){.hide-sm{display:none !important}}
