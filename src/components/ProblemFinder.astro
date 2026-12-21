@@ -1,0 +1,175 @@
+---
+/**
+ * «Танд юу хэрэгтэй вэ?» — хэрэглэгч асуудлаа сонгоход тохирох төхөөрөмжийг санал болгоно.
+ * Өгөгдөл: src/data/problems.ts. JS-гүй үед: асуудал бүр → тохирох төхөөрөмжийн жагсаалт.
+ * Хамгийн ихдээ 2 асуудал сонгоно (3 дахийг дарахад хамгийн эхнийх нь солигдоно) — тодорхой, нэг утгатай хариу өгөхийн тулд.
+ * Бүтээгдэхүүний хуудсанд `current` өгвөл урьдчилан сонгохгүй, харин тухайн төхөөрөмжийн давуу асуудлууд дээр «★ Энэ төхөөрөмж» гэж тэмдэглэнэ.
+ */
+import Icon from './product/Icon.astro';
+import { problems } from '../data/problems';
+import { compareProducts, type CompareSlug } from '../data/compare';
+
+interface Props { current?: CompareSlug; id?: string; title?: string }
+const { current, id = 'finder', title = 'Танд юу хэрэгтэй вэ?' } = Astro.props;
+const names = Object.fromEntries(compareProducts.map((p) => [p.slug, p.name]));
+const strong = current ? problems.filter((pr) => pr.picks.some((k) => k.slug === current && k.level === 'best')).map((pr) => pr.id) : [];
+const MAX = 2;
+const data = { problems, products: compareProducts.map(({ slug, name, kind }) => ({ slug, name, kind })), current: current ?? null, max: MAX };
+---
+<section id={id} class="pf" data-finder>
+  <div class="wrap">
+    <div class="rv over">ТАНЫ АСУУДАЛ · ТОХИРОХ ШИЙДЭЛ</div>
+    <h2 class="rv">{title}</h2>
+    <p class="rv2 lead" set:html="Гэртээ хамгийн их тулгардаг <b>1–2 асуудлаа</b> сонгоорой. Тохирох төхөөрөмжийг доор санал болгоно." />
+
+    <div class="chips" role="group" aria-label="Асуудлаа сонгох">
+      {problems.map((pr) => (
+        <button type="button" class="chip" data-id={pr.id} aria-pressed="false">
+          <span class="ci"><Icon name={pr.icon} size={26} /></span>
+          <span class="ct">{pr.title}{strong.includes(pr.id) && <em class="mine">★ Энэ төхөөрөмж</em>}</span>
+          <span class="tick" aria-hidden="true">✓</span>
+        </button>
+      ))}
+    </div>
+
+    <p class="hint" aria-live="polite"></p>
+    <div class="result" aria-live="polite">
+      <!-- JS-гүй хувилбар: асуудал бүрийн шилдэг шийдэл -->
+      <ul class="static">
+        {problems.map((pr) => {
+          const best = pr.picks.find((k) => k.level === 'best')!;
+          return <li><b>{pr.title}</b> → <a href={`/${best.slug}/`}>{names[best.slug]}</a> — {best.why}</li>;
+        })}
+      </ul>
+    </div>
+  </div>
+  <script is:inline type="application/json" set:html={JSON.stringify(data)} />
+</section>
+
+<style>
+  .pf { padding: 160px 24px 0; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  .over { font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--sun-ink); }
+  h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.03em; margin: 20px 0 0; }
+  .lead { font-size: clamp(19px, 1.7vw, 22px); line-height: 1.6; color: var(--ink-muted); margin: 20px 0 0; max-width: 780px; }
+
+  .chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; margin-top: 40px; }
+  .chip { position: relative; display: flex; align-items: center; gap: 14px; min-height: 76px; padding: 14px 48px 14px 14px; text-align: left; font: inherit; font-size: 17px; font-weight: 600; line-height: 1.35; color: var(--ink); background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 20px; cursor: pointer; transition: border-color .2s, background .2s, transform .2s var(--ease); }
+  .chip:hover { border-color: var(--brand); transform: translateY(-2px); }
+  .chip:focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+  .ci { flex: none; width: 48px; height: 48px; border-radius: 14px; background: var(--brand-tint); color: var(--brand); display: inline-flex; align-items: center; justify-content: center; transition: background .2s, color .2s; }
+  .tick { position: absolute; right: 14px; top: 50%; transform: translateY(-50%) scale(.6); width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line-strong); color: transparent; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: all .2s var(--ease); }
+  .chip[aria-pressed='true'] { background: var(--brand); border-color: var(--brand); color: #FFFFFF; }
+  .chip[aria-pressed='true'] .ci { background: var(--sun); color: var(--brand); }
+  .chip[aria-pressed='true'] .tick { transform: translateY(-50%) scale(1); background: var(--sun); border-color: var(--sun); color: var(--brand); }
+
+  .mine { display: block; width: fit-content; margin-top: 6px; font-style: normal; font-size: 12px; font-weight: 700; letter-spacing: .04em; padding: 3px 9px; border-radius: 999px; background: var(--brand-tint); color: var(--brand); }
+  .chip[aria-pressed='true'] .mine { background: var(--sun); color: var(--brand); }
+  .lead :global(b) { color: var(--ink); }
+  .hint { min-height: 24px; margin: 14px 0 0; font-size: 16px; color: var(--sun-ink); font-weight: 600; }
+  .result { margin-top: 12px; }
+  .static { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 17px; line-height: 1.5; color: var(--ink-muted); }
+  .static b { color: var(--ink); }
+  .static a { font-weight: 600; }
+  .pf.is-live .static { display: none; }
+
+  /* JS-ээр зурагддаг үр дүн (scoped биш тул :global) */
+  .result :global(.empty) { padding: 28px; border: 1.5px dashed var(--line-strong); border-radius: 24px; font-size: 18px; color: var(--ink-muted); text-align: center; }
+  .result :global(.top) { display: flex; flex-wrap: wrap; gap: 28px; align-items: flex-start; justify-content: space-between; background: var(--brand); color: #FFFFFF; border-radius: 28px; padding: clamp(28px, 4vw, 48px); animation: pf-in .45s var(--ease); }
+  .result :global(.top .lbl) { font-size: 13px; font-weight: 600; letter-spacing: .16em; color: var(--sun); }
+  .result :global(.top .nm) { font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 4.6vw, 60px); letter-spacing: -.03em; line-height: 1; margin: 12px 0 6px; }
+  .result :global(.top .kd) { font-size: 16px; color: var(--on-brand-subtle); }
+  .result :global(.top ul) { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; flex: 1 1 380px; min-width: 0; }
+  .result :global(.top li) { display: flex; gap: 12px; font-size: 18px; line-height: 1.5; color: var(--on-brand-muted); }
+  .result :global(.top li b) { color: #FFFFFF; font-weight: 600; }
+  .result :global(.top li .ok) { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--sun); color: var(--brand); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; margin-top: 1px; }
+  .result :global(.top .go) { display: inline-block; margin-top: 18px; background: var(--sun); color: var(--brand); text-decoration: none; font-weight: 600; font-size: 16px; padding: 14px 24px; border-radius: 999px; }
+  .result :global(.top .here) { display: inline-block; margin-top: 18px; font-size: 15px; color: var(--on-brand-subtle); }
+  .result :global(.combo) { margin-top: 12px; background: var(--brand-tint); color: var(--brand); border-radius: 20px; padding: 18px 22px; font-size: 17px; line-height: 1.5; }
+  .result :global(.also) { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+  .result :global(.alt) { display: block; background: #FFFFFF; border: 1px solid var(--line-soft); border-radius: 22px; padding: 22px; text-decoration: none; color: var(--ink); }
+  .result :global(.alt .nm2) { font-family: var(--font-display); font-weight: 700; font-size: 24px; }
+  .result :global(.alt p) { font-size: 16px; line-height: 1.5; color: var(--ink-muted); margin: 6px 0 0; }
+  .result :global(.alt small) { font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--sun-ink); }
+  .result :global(.need) { margin: 28px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
+  .result :global(.need li) { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 17px; line-height: 1.5; }
+  .result :global(.need .q) { font-weight: 600; }
+  .result :global(.need .q span) { display: block; font-weight: 400; color: var(--ink-muted); font-size: 16px; margin-top: 2px; }
+  .result :global(.need .a a) { font-weight: 600; color: var(--brand); }
+  @media (max-width: 720px) { .result :global(.need li) { grid-template-columns: 1fr; gap: 6px; } }
+  @keyframes pf-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .result :global(.top) { animation: none; } }
+</style>
+
+<script>
+  type Pick = { slug: string; level: 'best' | 'good'; why: string };
+  type Problem = { id: string; title: string; need: string; picks: Pick[] };
+  type Data = { problems: Problem[]; products: { slug: string; name: string; kind: string }[]; current: string | null; max: number };
+  const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]!));
+
+  document.querySelectorAll<HTMLElement>('[data-finder]').forEach((sec) => {
+    const data: Data = JSON.parse(sec.querySelector('script[type="application/json"]')!.textContent!);
+    const out = sec.querySelector<HTMLElement>('.result')!;
+    const chips = [...sec.querySelectorAll<HTMLButtonElement>('.chip')];
+    const name = (slug: string) => data.products.find((p) => p.slug === slug)!;
+    sec.classList.add('is-live');
+
+    function render() {
+      const sel = chips.filter((c) => c.getAttribute('aria-pressed') === 'true').map((c) => c.dataset.id!);
+      const chosen = data.problems.filter((p) => sel.includes(p.id));
+      if (!chosen.length) {
+        out.innerHTML = '<div class="empty">Дээрээс 1–2 асуудлаа сонгоно уу — тохирох төхөөрөмж энд гарна.</div>';
+        return;
+      }
+      const score: Record<string, number> = {};
+      for (const pr of chosen) for (const k of pr.picks) score[k.slug] = (score[k.slug] ?? 0) + (k.level === 'best' ? 3 : 1);
+      const ranked = Object.keys(score).sort((a, b) => score[b] - score[a] || (a === data.current ? -1 : b === data.current ? 1 : 0));
+      const top = ranked[0];
+      const reasons = chosen.flatMap((pr) => pr.picks.filter((k) => k.slug === top).map((k) => ({ pr, k })))
+        .sort((a, b) => (a.k.level === 'best' ? -1 : 1) - (b.k.level === 'best' ? -1 : 1));
+      // хослуулах санал: шилдэг төхөөрөмж «best» биш байгаа асуудлын шилдэг шийдэл
+      const uncovered = chosen.filter((pr) => !pr.picks.some((k) => k.slug === top && k.level === 'best'));
+      const partner = uncovered.map((pr) => pr.picks.find((k) => k.level === 'best')!.slug).find((s) => s !== top);
+
+      const p = name(top);
+      let html = `<div class="top"><div><div class="lbl">ТАНД ХАМГИЙН ТОХИРОХ НЬ</div><div class="nm">${esc(p.name)}</div><div class="kd">${esc(p.kind)}</div>`;
+      html += top === data.current ? '<span class="here">Та энэ төхөөрөмжийн хуудсанд байна</span>' : `<a class="go" href="/${top}/">${esc(p.name)}-тэй танилцах →</a>`;
+      html += '</div><ul>' + reasons.map(({ pr, k }) => `<li><span class="ok">✓</span><span><b>${esc(pr.title)}:</b> ${esc(k.why)}</span></li>`).join('') + '</ul></div>';
+      if (partner) {
+        const q = name(partner);
+        html += `<div class="combo"><b>Хослуулбал бүр сайн:</b> ${esc(p.name)} + <a href="/${partner}/">${esc(q.name)}</a> — таны сонгосон бүх асуудлыг хамтдаа шийднэ.</div>`;
+      }
+      const rest = ranked.slice(1).filter((s) => s !== partner);
+      if (rest.length) {
+        html += '<div class="also">' + rest.map((s) => {
+          const r = name(s);
+          const why = chosen.flatMap((pr) => pr.picks.filter((k) => k.slug === s).map((k) => k.why)).slice(0, 2).join('. ');
+          return `<a class="alt" href="/${s}/"><small>МӨН ТОХИРНО</small><div class="nm2">${esc(r.name)}</div><p>${esc(why)}.</p></a>`;
+        }).join('') + '</div>';
+      }
+      html += '<ul class="need">' + chosen.map((pr) => {
+        const b = pr.picks.find((k) => k.level === 'best')!;
+        return `<li><div class="q">${esc(pr.title)}<span>${esc(pr.need)}</span></div><div class="a">★ <a href="/${b.slug}/">${esc(name(b.slug).name)}</a> — ${esc(b.why)}</div></li>`;
+      }).join('') + '</ul>';
+      out.innerHTML = html;
+    }
+
+    const hint = sec.querySelector<HTMLElement>('.hint')!;
+    const order: HTMLButtonElement[] = []; // сонгосон дараалал
+    chips.forEach((c) => c.addEventListener('click', () => {
+      hint.textContent = '';
+      const i = order.indexOf(c);
+      if (i >= 0) { order.splice(i, 1); c.setAttribute('aria-pressed', 'false'); }
+      else {
+        if (order.length >= data.max) {
+          const old = order.shift()!;
+          old.setAttribute('aria-pressed', 'false');
+          hint.textContent = `Хамгийн ихдээ ${data.max} асуудал сонгоно — «${old.querySelector('.ct')!.firstChild!.textContent}»-ийг солилоо.`;
+        }
+        order.push(c); c.setAttribute('aria-pressed', 'true');
+      }
+      render();
+    }));
+    render();
+  });
+</script>

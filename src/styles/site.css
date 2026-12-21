@@ -1,24 +1,22 @@
-/* TAC TAC — бүх токен, класс, keyframe. Дүрмийг DESIGN.md §2–7-оос үз. */
+/* HausLab — бүх токен, класс, keyframe. Дүрмийг DESIGN.md §2–7-оос үз. */
 
-@font-face{font-family:"Inter";src:url("/assets/fonts/Inter-Regular.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Inter";src:url("/assets/fonts/Inter-Medium.woff2") format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Inter";src:url("/assets/fonts/Inter-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Inter Display";src:url("/assets/fonts/InterDisplay-SemiBold.woff2") format("woff2");font-weight:600;font-display:swap}
-@font-face{font-family:"Inter Display";src:url("/assets/fonts/InterDisplay-Bold.woff2") format("woff2");font-weight:700;font-display:swap}
+
+@font-face{font-family:"Manrope";src:url("/assets/fonts/Manrope-Regular.woff2") format("woff2");font-weight:400 500;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/assets/fonts/Manrope-Bold.woff2") format("woff2");font-weight:600 800;font-display:swap}
 
 :root{
   /* брэнд */
-  --brand:#12302A;--brand-hover:#1D4A40;--brand-tint:#DCE7E1;
-  --sun:#E9A23B;--sun-ink:#8A5208;
+  --brand:#17191B;--brand-hover:#2B2E31;--brand-tint:#EFEBE1;
+  --sun:#D99D19;--sun-ink:#8C5F05;
   /* саармаг */
-  --paper:#F6F4EE;--surface:#FFFFFF;--surface-sunk:#ECE8DF;
+  --paper:#F8F6F0;--surface:#FFFFFF;--surface-sunk:#ECE8DF;
   --line:#D9D4C7;--line-soft:#E6E1D6;--line-strong:#C9C4B8;
-  --ink:#13201C;--ink-muted:#55625C;
+  --ink:#17191B;--ink-muted:#5B5F63;
   /* бараан дэвсгэр дээрх текст */
-  --on-brand:#FFFFFF;--on-brand-muted:#C8D6D0;--on-brand-subtle:#A9BDB5;
+  --on-brand:#FFFFFF;--on-brand-muted:#C9CCCF;--on-brand-subtle:#9EA3A8;
   /* фонт */
-  --font-display:"Inter Display",Inter,sans-serif;
-  --font-sans:Inter,"Segoe UI",Arial,sans-serif;
+  --font-display:Manrope,"Segoe UI",Arial,sans-serif;
+  --font-sans:Manrope,"Segoe UI",Arial,sans-serif;
   --ease:cubic-bezier(.2,.7,.2,1);
 }
 
@@ -29,11 +27,11 @@ img{max-width:100%}
 a{color:var(--brand)}a:hover{color:var(--brand-hover)}
 a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offset:3px}
 
-.navlink{color:var(--ink-muted);text-decoration:none;transition:color .2s}.navlink:hover{color:var(--ink)}
+.navlink{color:var(--ink-muted);text-decoration:none;transition:color .2s;white-space:nowrap}.navlink:hover{color:var(--ink)}
 
 /* карт */
 .lift{transition:transform .5s var(--ease),box-shadow .5s,border-color .3s}
-.lift:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(19,32,28,.35);border-color:var(--line-strong)}
+.lift:hover{transform:translateY(-6px);box-shadow:0 24px 48px -24px rgba(23,25,27,.35);border-color:var(--line-strong)}
 .lift:hover .cimg{transform:scale(1.05)}
 .cimg{transition:transform 1s var(--ease)}
 .arrow{display:inline-block;transition:transform .3s}.lift:hover .arrow{transform:translateX(4px)}
@@ -82,7 +80,21 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--brand);outline-offs
 .io .rv2{transition-delay:.08s}.io .rv3{transition-delay:.16s}
 .io .in{opacity:1 !important;transform:none !important}
 
-@media (max-width:860px){.stick{position:static !important}.navlinks{display:none !important}}
+@media (max-width:860px){.stick{position:static !important}}
+/* Manrope өргөн тул дээд цэс 1000px-ээс доош багтахгүй — нуух */
+@media (max-width:1000px){.navlinks{display:none !important}}
 /* утсан дээр бүтээгдэхүүний sub-nav нэг мөрөнд, хэвтээ гүйнэ */
 @media (max-width:860px){.subnav{flex-wrap:nowrap !important;overflow-x:auto;scrollbar-width:none;white-space:nowrap}.subnav::-webkit-scrollbar{display:none}}
 @media (max-width:640px){.hide-sm{display:none !important}}
+
+/* Нүүрний бүтээгдэхүүний эгнээ — desktop дээр сум товчоор гүйлгэнэ */
+.rail-ctl{display:flex;align-items:center;gap:12px}
+.rail-hint{font-size:14px;color:var(--ink-muted);margin-right:4px}
+.rail-btn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
+.rail-btn:hover:not(:disabled){background:var(--ink);color:#FFFFFF}
+.rail-btn:focus-visible{outline:2px solid var(--sun);outline-offset:3px}
+.rail-btn:disabled{opacity:.3;cursor:default}
+.rail.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.rail.dragging a{pointer-events:none}
+@media (hover:hover) and (pointer:fine){.rail-hint{display:none}.rail{cursor:grab}}
+@media (hover:none){.rail-btn{display:none}}

@@ -10,12 +10,14 @@ interface Props {
 const { title, text, large = false } = Astro.props;
 ---
 <section id="contact" style="padding: 0 24px 120px">
-  <div class="reveal-frame" style={`max-width: 1280px; margin: 0 auto; background: var(--brand); color: #FFFFFF; border-radius: ${large ? 36 : 32}px; padding: clamp(48px, 7vw, 104px); display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-end`}>
-    <div style="flex: 1 1 520px; min-width: 0">
+  <div class="reveal-frame" style={`max-width: 1280px; margin: 0 auto; background: var(--brand); color: #FFFFFF; border-radius: ${large ? 36 : 32}px; padding: clamp(48px, 7vw, 104px); display: flex; flex-wrap: wrap; gap: 48px; justify-content: space-between; align-items: flex-end; position: relative; overflow: hidden`}>
+    <!-- брэндийн диагональ хавтгай (логоны шар хавтангаас) -->
+    <span aria-hidden="true" style="position: absolute; right: 0; top: 0; width: clamp(96px, 22%, 280px); height: clamp(72px, 48%, 260px); background: var(--sun); clip-path: polygon(0 0, 100% 0, 100% 100%)"></span>
+    <div style="flex: 1 1 520px; min-width: 0; position: relative; padding-right: clamp(0px, 8vw, 120px)">
       <h2 style={`font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, ${large ? '4.8vw, 68px' : '4.6vw, 64px'}); line-height: 1.02; letter-spacing: -.035em; margin: 0`}>{title}</h2>
       <p style="font-size: 19px; line-height: 1.6; color: var(--on-brand-muted); margin: 20px 0 0; max-width: 520px">{text}</p>
     </div>
-    <div style={`display: flex; flex-direction: column; gap: ${large ? 14 : 12}px; align-items: flex-start`}>
+    <div style={`display: flex; flex-direction: column; gap: ${large ? 14 : 12}px; align-items: flex-start; position: relative`}>
       {large && <span style="font-size: 13px; letter-spacing: .14em; color: var(--on-brand-subtle); font-weight: 600">УТАС</span>}
       <a href={site.tel} style={`font-family: var(--font-display); font-weight: 700; font-size: ${large ? 44 : 40}px; color: #FFFFFF; text-decoration: none; letter-spacing: -.025em`}>{site.phone}</a>
       <a href={site.tel} style="background: var(--sun); color: var(--brand); text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 28px; border-radius: 999px">Одоо залгах</a>

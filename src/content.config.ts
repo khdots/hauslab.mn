@@ -199,7 +199,10 @@ function productSchema(image: ImageFn) {
   /** «Цонх цантах, чийгшил» — 3 төхөөрөмжөөс алийг нь сонгох зөвлөгөө (HumidityGuide.astro) */
   const humidity = z.object({ type: z.literal('humidity'), nav: navAnchor.optional() });
 
-  const section = z.discriminatedUnion('type', [band, split, tiles, list, facts, explode, intro, flow, cabinet, compare, faq, humidity]);
+  /** «Танд юу хэрэгтэй вэ?» — асуудлаа сонгож тохирох төхөөрөмж авах (ProblemFinder.astro, src/data/problems.ts) */
+  const finder = z.object({ type: z.literal('finder'), title: z.string().optional(), nav: navAnchor.optional() });
+
+  const section = z.discriminatedUnion('type', [band, split, tiles, list, facts, explode, intro, flow, cabinet, compare, faq, humidity, finder]);
 
   return z.object({
       name: z.string(),
@@ -221,11 +224,37 @@ function productSchema(image: ImageFn) {
         stats: z.array(z.object({ value: z.string(), label: z.string() })),
       }),
       sections: z.array(section),
+      /**
+       * Албан ёсны сертификатууд (Certificates.astro). Эх PDF-ийг сайтад байршуулахгүй —
+       * агуулгыг нь энгийн хэлээр тайлбарлана. Хоосон бол хэсэг гарахгүй.
+       */
+      certificates: z.array(z.object({
+        /** тэмдэг: "CE", "RoHS" … */
+        mark: z.string(),
+        /** удирдамж/стандартын товч нэр: "Радио төхөөрөмжийн удирдамж (RED 2014/53/EU)" */
+        scheme: z.string(),
+        /** нэг өгүүлбэрээр — энэ сертификат юуг баталдаг вэ */
+        summary: z.string(),
+        number: z.string(),
+        /** ISO огноо: 2026-07-10 */
+        issued: z.string(),
+        lab: z.string(),
+        /** лабораторийн сайт — дугаараар шалгах боломжтой бол */
+        verify: z.string().optional(),
+        models: z.string(),
+        /** шалгасан зүйл бүр: энгийн тайлбар + стандартын дугаарууд */
+        checks: z.array(z.object({
+          icon: z.enum(['bolt', 'heart', 'signal', 'wave']),
+          title: z.string(),
+          text: z.string(),
+          standards: z.array(z.string()),
+        })),
+      })).default([]),
       specs: z.object({
         /** хүснэгтийн толгой (загварын нэрс); мөр бүр = [үзүүлэлт, утга1, утга2…] */
         columns: z.array(z.string()).min(1),
         rows: z.array(z.array(z.string()).min(2)),
-        note: z.string().default('Эх сурвалж: Airwoods бүтээгдэхүүний каталог · ErP 2018 стандарт хангасан.'),
+        note: z.string().default('Эх сурвалж: үйлдвэрийн каталог · ErP 2018 стандарт хангасан.'),
         /** true бол хүснэгтийн оронд 2 баганат dl жагсаалт (ганц загвартай бүтээгдэхүүнд) */
         asList: z.boolean().default(false),
       }),

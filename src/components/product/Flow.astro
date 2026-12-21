@@ -13,8 +13,8 @@ const { section: s } = Astro.props;
 const ROOM = 12; // зүүн талд «өрөө» гэх зай (stage-ийн %)
 const sx = (x: number) => ROOM + (x * (100 - ROOM)) / 100;
 const aspect = (s.image.src.width / s.image.src.height) / ((100 - ROOM) / 100);
-const tones = { cold: '#7CB8E8', clean: '#1D4A40', warm: '#E9A23B', room: '#E9A23B' };
-const ink = { cold: '#12302A', clean: '#FFFFFF', warm: '#12302A', room: '#12302A' };
+const tones = { cold: '#7CB8E8', clean: '#2B2E31', warm: '#D99D19', room: '#D99D19' };
+const ink = { cold: '#17191B', clean: '#FFFFFF', warm: '#17191B', room: '#17191B' };
 const warm = s.stations.find((st) => st.tone === 'warm');
 const clean = s.stations.find((st) => st.tone === 'clean');
 ---
@@ -67,7 +67,7 @@ const clean = s.stations.find((st) => st.tone === 'clean');
   .side { position: absolute; top: -34px; font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--on-brand-subtle); }
   .side.out { right: 0; }
   .side.in { left: 0; }
-  .mark { position: absolute; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; color: var(--ci); background: var(--c); box-shadow: 0 0 0 6px rgba(18, 48, 42, .55); transition: transform .4s var(--ease), box-shadow .4s; }
+  .mark { position: absolute; transform: translate(-50%, -50%); width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px; color: var(--ci); background: var(--c); box-shadow: 0 0 0 6px rgba(23,25,27, .55); transition: transform .4s var(--ease), box-shadow .4s; }
   .steps { list-style: none; margin: 56px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 28px; }
   .steps li { border-top: 1px solid rgba(255, 255, 255, .25); padding-top: 18px; }
   .key { display: flex; align-items: center; gap: 12px; font-family: var(--font-display); font-weight: 700; font-size: 36px; letter-spacing: -.03em; color: var(--sun); line-height: 1; }
@@ -81,7 +81,7 @@ const clean = s.stations.find((st) => st.tone === 'clean');
   .is-live .sticky { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 132px 0 20px; }
   .is-live .view { margin-top: clamp(40px, 6vh, 64px); width: min(100%, calc((100svh - 470px) * var(--fl-aspect))); }
   .is-live .mark { transform: translate(-50%, -50%) scale(.72); opacity: .55; }
-  .is-live .mark.on { transform: translate(-50%, -50%) scale(1.15); opacity: 1; box-shadow: 0 0 0 8px rgba(233, 162, 59, .28), 0 0 0 18px rgba(233, 162, 59, .1); }
+  .is-live .mark.on { transform: translate(-50%, -50%) scale(1.15); opacity: 1; box-shadow: 0 0 0 8px rgba(217,157,25, .28), 0 0 0 18px rgba(217,157,25, .1); }
   .is-live .mark.done { opacity: .9; }
   .is-live .steps { position: relative; display: block; min-height: 180px; margin-top: clamp(16px, 3vh, 36px); }
   .is-live .steps li { position: absolute; inset: 0 auto auto 50%; width: min(660px, 100%); transform: translate(-50%, 16px); text-align: center; border: 0; padding: 0; opacity: 0; transition: opacity .18s linear, transform .18s linear; }
@@ -94,7 +94,7 @@ const clean = s.stations.find((st) => st.tone === 'clean');
     .is-live .sticky { padding-top: 140px; }
     .is-live .view { width: min(100%, calc((100svh - 500px) * var(--fl-aspect))); }
     .is-live .steps { min-height: 230px; }
-    .mark { width: 28px; height: 28px; font-size: 13px; box-shadow: 0 0 0 4px rgba(18, 48, 42, .55); }
+    .mark { width: 28px; height: 28px; font-size: 13px; box-shadow: 0 0 0 4px rgba(23,25,27, .55); }
     .key { font-size: 30px; }
     h3 { font-size: 21px; }
     .steps p { font-size: 16px; }
@@ -150,7 +150,7 @@ const clean = s.stations.find((st) => st.tone === 'clean');
         const px = (p.x / 100) * W, py = (p.y / 100) * H;
         ctx.beginPath(); ctx.fillStyle = color(p); ctx.arc(px, py, p.r, 0, Math.PI * 2); ctx.fill();
         if (!p.dust && WARM >= 0 && p.x < WARM) { // дулаан туяа
-          ctx.beginPath(); ctx.fillStyle = `rgba(233,162,59,${0.18 * p.a})`; ctx.arc(px, py, p.r * 2.6, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.fillStyle = `rgba(217,157,25,${0.18 * p.a})`; ctx.arc(px, py, p.r * 2.6, 0, Math.PI * 2); ctx.fill();
         }
       }
     }

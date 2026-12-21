@@ -1,0 +1,104 @@
+---
+/**
+ * Албан ёсны сертификат — эх PDF-ийг байршуулахгүй, агуулгыг энгийн хэлээр тайлбарлана.
+ * Өгөгдөл: бүтээгдэхүүний JSON-ийн `certificates` массив. Шинэ сертификат ирэхэд тэнд нэмнэ.
+ */
+import type { Product } from './types';
+interface Props { certs: Product['data']['certificates'] }
+const { certs } = Astro.props;
+
+const months = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12'];
+const fmtDate = (iso: string) => {
+  const [y, m, d] = iso.split('-').map(Number);
+  return `${y} оны ${months[m - 1]}-р сарын ${d}`;
+};
+
+const icons: Record<string, string> = {
+  bolt: 'M13 3 5 14h6l-1 7 8-11h-6l1-7z',
+  heart: 'M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z',
+  signal: 'M5 12a10 10 0 0 1 14 0M8 15a6 6 0 0 1 8 0M12 18.5h.01',
+  wave: 'M3 12c2-4 4-4 6 0s4 4 6 0 4-4 6 0',
+};
+---
+{certs.length > 0 && (
+  <section id="certs" class="certs">
+    <div class="wrap">
+      <div class="rv over">АЛБАН ЁСНЫ БАТАЛГАА</div>
+      <h2 class="rv">Бие даасан лабораторид шалгуулсан.</h2>
+      <p class="rv lead">
+        Энэ төхөөрөмжийг үйлдвэрээс гадуурх, бие даасан лаборатори шалгаж, аюулгүй байдлын шаардлага хангасныг
+        гэрчилгээгээр баталсан. Доор юу шалгасныг энгийнээр тайлбарлалаа.
+      </p>
+
+      {certs.map((c) => (
+        <article class="rv card">
+          <header class="head">
+            <div class="mark" aria-hidden="true">{c.mark}</div>
+            <div>
+              <h3>{c.mark} гэрчилгээ</h3>
+              <p class="scheme">{c.scheme}</p>
+              <p class="sum">{c.summary}</p>
+            </div>
+          </header>
+
+          <ul class="checks">
+            {c.checks.map((k) => (
+              <li>
+                <span class="ic" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={icons[k.icon]} /></svg>
+                </span>
+                <div>
+                  <h4>{k.title}</h4>
+                  <p>{k.text}</p>
+                  <p class="std">{k.standards.join(' · ')}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+
+          <dl class="meta">
+            <div><dt>Гэрчилгээний дугаар</dt><dd>{c.number}</dd></div>
+            <div><dt>Олгосон огноо</dt><dd>{fmtDate(c.issued)}</dd></div>
+            <div><dt>Шалгасан лаборатори</dt><dd>{c.lab}</dd></div>
+            <div><dt>Хамрах загвар</dt><dd>{c.models}</dd></div>
+          </dl>
+          {c.verify && (
+            <p class="verify">Гэрчилгээний дугаараар лабораторийн сайтаас ({c.verify}) шалгаж болно.</p>
+          )}
+        </article>
+      ))}
+
+      <p class="rv note">Гэрчилгээний хуулбарыг үзэх бол бидэнтэй холбогдоорой.</p>
+    </div>
+  </section>
+)}
+
+<style>
+  .certs { padding: 0 24px 160px; }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  .over { font-size: 13px; font-weight: 600; letter-spacing: .18em; color: var(--sun-ink); }
+  h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.04; letter-spacing: -.03em; margin: 20px 0 0; }
+  .lead { font-size: 19px; line-height: 1.7; color: var(--ink-muted); margin: 20px 0 48px; max-width: 760px; }
+  .card { background: #FFFFFF; border: 1px solid var(--line-soft); border-radius: 28px; padding: clamp(24px, 4vw, 48px); }
+  .card + .card { margin-top: 24px; }
+  .head { display: flex; gap: 28px; align-items: flex-start; }
+  .mark { flex: none; width: 96px; height: 96px; border-radius: 22px; background: var(--brand); color: #FFFFFF; display: grid; place-items: center; font-family: var(--font-display); font-weight: 700; font-size: 38px; letter-spacing: -.02em; }
+  h3 { font-family: var(--font-display); font-weight: 700; font-size: clamp(24px, 2.6vw, 32px); letter-spacing: -.02em; margin: 0; }
+  .scheme { font-size: 15px; font-weight: 600; color: var(--sun-ink); margin: 8px 0 0; }
+  .sum { font-size: 18px; line-height: 1.65; color: var(--ink-muted); margin: 12px 0 0; max-width: 680px; }
+  .checks { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 32px 48px; border-top: 1px solid var(--ink); padding-top: 32px; }
+  .checks li { display: flex; gap: 16px; }
+  .ic { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--brand-tint); color: var(--brand); display: grid; place-items: center; }
+  h4 { font-family: var(--font-display); font-weight: 700; font-size: 20px; letter-spacing: -.01em; margin: 8px 0 6px; }
+  .checks p { font-size: 17px; line-height: 1.6; color: var(--ink-muted); margin: 0; }
+  .checks .std { font-size: 13px; line-height: 1.5; margin-top: 8px; color: var(--ink-muted); opacity: .85; }
+  .meta { margin: 40px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px 32px; background: var(--paper); border-radius: 18px; padding: 24px 28px; }
+  .meta dt { font-size: 13px; color: var(--ink-muted); }
+  .meta dd { margin: 4px 0 0; font-size: 16px; font-weight: 600; overflow-wrap: anywhere; }
+  .verify { font-size: 14px; color: var(--ink-muted); margin: 16px 0 0; }
+  .note { font-size: 15px; color: var(--ink-muted); margin: 24px 0 0; }
+  @media (max-width: 560px) {
+    .head { flex-direction: column; gap: 18px; }
+    .mark { width: 72px; height: 72px; font-size: 28px; border-radius: 18px; }
+  }
+</style>

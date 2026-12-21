@@ -17,8 +17,10 @@ import Intro from '../components/product/Intro.astro';
 import Flow from '../components/product/Flow.astro';
 import Cabinet from '../components/product/Cabinet.astro';
 import Faq from '../components/product/Faq.astro';
+import Certificates from '../components/product/Certificates.astro';
 import CompareTable from '../components/CompareTable.astro';
 import HumidityGuide from '../components/HumidityGuide.astro';
+import ProblemFinder from '../components/ProblemFinder.astro';
 import VideoSection from '../components/VideoSection.astro';
 import { videosFor } from '../lib/videos';
 import type { CompareSlug } from '../data/compare';
@@ -43,8 +45,9 @@ const videos = await videosFor(product.id);
 const navs = p.sections.flatMap((s) => (s.nav ? [s.nav] : []));
 if (videos.length) navs.splice(1, 0, { id: 'video', label: 'Бичлэг' });
 const subnav = [...navs, { id: 'specs', label: 'Үзүүлэлт' }];
+if (p.certificates.length) subnav.push({ id: 'certs', label: 'Сертификат' });
 ---
-<Base title={`${p.name} — TAC TAC`} description={p.description} ogImage={p.hero.image.src.src}>
+<Base title={`${p.name} — HausLab`} description={p.description} ogImage={p.hero.image.src.src}>
   <Header variant="product" productName={p.name} subnav={subnav} />
 
   <ProductHero product={p} />
@@ -62,6 +65,7 @@ const subnav = [...navs, { id: 'specs', label: 'Үзүүлэлт' }];
       case 'flow': return <Flow section={s} />;
       case 'cabinet': return <Cabinet section={s} />;
       case 'faq': return <Faq section={s} />;
+      case 'finder': return <ProblemFinder id={s.nav?.id} title={s.title} current={product.id as CompareSlug} />;
       case 'humidity': return <HumidityGuide id={s.nav?.id} current={product.id as CompareSlug} />;
       case 'compare': return <CompareTable id={s.nav?.id} current={product.id as CompareSlug} title={s.title} text={s.text} full={false} />;
     } })();
@@ -69,6 +73,8 @@ const subnav = [...navs, { id: 'specs', label: 'Үзүүлэлт' }];
   })}
 
   <Specs specs={p.specs} />
+
+  <Certificates certs={p.certificates} />
 
   <ContactCta
     title={`${p.name}-ийн үнийн санал аваарай`}

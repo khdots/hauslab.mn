@@ -30,7 +30,7 @@ for (const p of products) {
 }
 
 const wb = new ExcelJS.Workbook();
-wb.creator = 'TAC TAC';
+wb.creator = 'HausLab';
 const ws = wb.addWorksheet('Бичлэг', { views: [{ state: 'frozen', ySplit: 1 }] });
 ws.columns = [
   { header: 'Бүтээгдэхүүний код', key: 'slug', width: 22 },
@@ -60,7 +60,7 @@ help.columns = [{ width: 110 }];
   'Бүтээгдэхүүний бичлэг — заавар',
   '',
   '1. «Бичлэг» хуудсанд мөр бүр нэг бичлэг. Нэг бүтээгдэхүүнд олон бичлэг нэмж болно — шинэ мөр нэмээд кодыг нь сонгоно.',
-  '2. «Бүтээгдэхүүний код» нь сайтын хаяг: жишээ нь eco-comfort-plus → tactac.mn/eco-comfort-plus/. Жагсаалтаас сонгоно.',
+  '2. «Бүтээгдэхүүний код» нь сайтын хаяг: жишээ нь eco-comfort-plus → hauslab.mn/eco-comfort-plus/. Жагсаалтаас сонгоно.',
   '3. «Бичлэгийн URL»: YouTube (youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/…), Facebook бичлэгийн холбоос, эсвэл .mp4 файлын хаяг.',
   '   Өөрийн .mp4 файлыг public/videos/ хавтсанд хийгээд URL-д /videos/файл.mp4 гэж бичнэ (том файл бол YouTube-д тавих нь дээр).',
   '4. URL хоосон эсвэл «Харуулах» = Үгүй бол сайтад гарахгүй.',
