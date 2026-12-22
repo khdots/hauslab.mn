@@ -1,0 +1,10 @@
+// Cloudflare Workers — Astro-ийн static build (dist/)-ийг шууд үйлчилнэ.
+// Build: `npm run build` → Deploy: `npx wrangler deploy`.
+// Анхаар: Cloudflare нэг файлд 25 MiB-аас ихийг зөвшөөрдөггүй (public/Videos-ийн бичлэг).
+{
+  "name": "hauslab",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
