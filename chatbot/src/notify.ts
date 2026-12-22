@@ -54,6 +54,7 @@ const reasons: Record<string, string> = {
   warranty: 'Баталгаа, засвар',
   large_order: 'Том захиалга',
   wants_human: 'Хүнтэй ярихыг хүссэн',
+  data_deletion: 'Мэдээллээ устгуулах хүсэлт — Sheet, Telegram-аас энэ хүний мэдээллийг 7 хоногт устгана уу',
   other: 'Бусад',
 };
 

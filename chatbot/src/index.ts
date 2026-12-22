@@ -38,6 +38,8 @@ const MAX_HISTORY_MESSAGES = 80;
 const MAX_HISTORY_BYTES = 800_000;
 /** Хэрэглэгч хэд хэдэн мессеж дараалан бичихэд хүлээх хугацаа — нэг хариултаар хариулна */
 const DEBOUNCE_MS = 2500;
+/** Ийм хугацаанд бичээгүй хэрэглэгчийн ярианы түүхийг бүхэлд нь устгана (нууцлалын бодлого: 30 хоног) */
+export const RETAIN_MS = 30 * 24 * 60 * 60 * 1000;
 
 interface InboxItem { mid: string; at: number; content: Block[] }
 
@@ -101,6 +103,7 @@ export class Conversation extends DurableObject<Env> {
   async receive(psid: string, ev: MessagingEvent): Promise<void> {
     const s = this.ctx.storage;
     await s.put('psid', psid);
+    await s.put('lastActive', Date.now());
 
     if (ev.message?.is_echo) {
       // Page-ээс илгээсэн мессеж: ботынх биш бол хүн хариулсан гэсэн үг → бот түр зогсоно
@@ -128,7 +131,13 @@ export class Conversation extends DurableObject<Env> {
     const env = this.env;
     const psid = (await s.get<string>('psid'))!;
     const inbox = ((await s.get<InboxItem[]>('inbox')) ?? []);
-    if (!inbox.length) return;
+    if (!inbox.length) {
+      // Хадгалах хугацааны шалгалт: 30 хоног бичээгүй бол бүх өгөгдлийг устгана
+      const last = (await s.get<number>('lastActive')) ?? 0;
+      if (Date.now() - last >= RETAIN_MS) await s.deleteAll();
+      else await s.setAlarm(last + RETAIN_MS);
+      return;
+    }
     await s.put('inbox', []);
 
     const paused = ((await s.get<number>('pausedUntil')) ?? 0) > Date.now();
@@ -138,6 +147,7 @@ export class Conversation extends DurableObject<Env> {
     if (paused) {
       // Хүн ярьж байгаа үед бот хариулахгүй, гэхдээ түүхэнд нэмнэ (дараа нь контекст болно)
       await s.put('history', [...history, { role: 'user', content: userContent }]);
+      await s.setAlarm(Date.now() + RETAIN_MS);
       return;
     }
 
@@ -147,6 +157,7 @@ export class Conversation extends DurableObject<Env> {
     const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
     await messenger.typing(psid).catch(() => {});
 
+    let wipe = false; // мэдээлэл устгах хүсэлт: хариу илгээсний дараа бүх түүхийг устгана
     const onTool = async (name: string, input: Record<string, string>): Promise<string> => {
       if (name === 'save_lead') {
         const lead = input as unknown as Lead;
@@ -154,12 +165,17 @@ export class Conversation extends DurableObject<Env> {
           telegram(env, leadHtml(lead, psid)),
           sheet(env, { source: 'Messenger', psid, ...lead }),
         ]);
-        const failed = results.filter((r) => r.status === 'rejected');
-        if (failed.length === results.length) throw new Error('Хүсэлт хадгалж чадсангүй');
+        const [tg, sh] = results;
+        if (sh.status === 'rejected') {
+          console.error('sheet', sh.reason);
+          await telegram(env, `⚠️ Google Sheet-д бичиж чадсангүй (${psid}): ${String(sh.reason).slice(0, 300)}`).catch(() => {});
+        }
+        if (tg.status === 'rejected' && sh.status === 'rejected') throw new Error('Хүсэлт хадгалж чадсангүй');
         await s.put('lead', lead);
         return 'Хүсэлт бүртгэгдлээ. Мэргэжилтэн холбогдоно.';
       }
       if (name === 'notify_owner') {
+        if (input.reason === 'data_deletion') wipe = true;
         await telegram(env, ownerHtml(input as { reason: string; summary: string; phone: string }, psid));
         return 'Эзэнд мэдэгдлээ.';
       }
@@ -181,7 +197,13 @@ export class Conversation extends DurableObject<Env> {
 
     if (reply) await messenger.send(psid, reply).catch((e) => console.error('send', e));
 
-    // боловсруулж байх хооронд шинэ мессеж ирсэн бол дахин ажиллана
-    if (((await s.get<InboxItem[]>('inbox')) ?? []).length) await s.setAlarm(Date.now() + 500);
+    if (wipe) {
+      await s.deleteAll();
+      return;
+    }
+
+    // боловсруулж байх хооронд шинэ мессеж ирсэн бол дахин ажиллана, үгүй бол хадгалах хугацааны шалгалт
+    const pending = ((await s.get<InboxItem[]>('inbox')) ?? []).length;
+    await s.setAlarm(Date.now() + (pending ? 500 : RETAIN_MS));
   }
 }

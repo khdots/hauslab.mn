@@ -1,0 +1,112 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+const updated = '2026 оны 12-р сарын 22';
+---
+<Base title="Нууцлалын бодлого — HausLab" description="HausLab-ийн вэбсайт болон Facebook Messenger-ийн чатбот таны мэдээллийг хэрхэн ашигладаг тухай.">
+  <Header variant="product" productName="Нууцлалын бодлого" />
+
+  <main class="legal">
+    <h1>Нууцлалын бодлого</h1>
+    <p class="muted">Шинэчилсэн: {updated}</p>
+
+    <p>Энэ бодлого нь HausLab-ийн (цаашид «бид») вэбсайт болон Facebook дээрх HausLab хуудасны Messenger чатбот таны мэдээллийг хэрхэн цуглуулж, ашиглаж, хадгалдгийг тайлбарлана.</p>
+
+    <h2>1. Бид ямар мэдээлэл авдаг вэ</h2>
+    <ul>
+      <li><b>Messenger-ээр бичсэн мессеж, илгээсэн зураг.</b> Таны асуултад хариулахад ашиглана.</li>
+      <li><b>Messenger-ийн хэрэглэгчийн дугаар.</b> Facebook энэ хуудсанд зориулж өгдөг дугаар. Үүгээр ярианы үргэлжлэлийг санаж, танд хариу илгээнэ.</li>
+      <li><b>Таны өөрөө өгсөн мэдээлэл:</b> нэр, утасны дугаар, байршил, өрөө, байшингийн мэдээлэл. Мэргэжилтэн тантай холбогдож, үнийн санал гаргахад ашиглана.</li>
+    </ul>
+    <p>Бид таны Facebook профайл, найзууд, бусад хувийн мэдээлэлд хандахгүй. Вэбсайт нь бүртгэл, сурталчилгааны cookie ашигладаггүй.</p>
+
+    <h2>2. Мэдээллийг хэрхэн ашигладаг вэ</h2>
+    <ul>
+      <li>Агааржуулалт, нарны эрчим хүчний бүтээгдэхүүний талаарх асуултад хариулах.</li>
+      <li>Танд тохирох төхөөрөмж санал болгох, үнийн санал гаргах, суурилуулалтын талаар холбогдох.</li>
+      <li>Гомдол, баталгааны асуудлыг шийдвэрлэх.</li>
+    </ul>
+    <p>Бид таны мэдээллийг худалдахгүй, сурталчилгаанд ашиглахгүй, гуравдагч этгээдэд маркетингийн зорилгоор дамжуулахгүй.</p>
+
+    <h2>3. Хиймэл оюун ухаан</h2>
+    <p>Messenger дээрх хариултыг хиймэл оюун ухаанд суурилсан чатбот автоматаар бичдэг. Бот өөрийгөө бот гэдгийг нуухгүй. Хүнтэй ярих хүсэлтэй бол хэзээ ч хэлж болно. Тэр үед манай ажилтан хариулна.</p>
+
+    <h2>4. Мэдээлэл хаана хадгалагддаг вэ</h2>
+    <p>Үйлчилгээ үзүүлэхийн тулд дараах үйлчилгээ үзүүлэгчдийг ашигладаг. Тэд мэдээллийг зөвхөн бидний өмнөөс боловсруулна:</p>
+    <ul>
+      <li><b>Meta (Facebook Messenger)</b>: мессеж дамжуулах.</li>
+      <li><b>Cloudflare</b>: чатботын сервер, ярианы түүхийг хадгалах.</li>
+      <li><b>Anthropic (Claude)</b>: хариулт бичих хиймэл оюун ухаан. Anthropic таны мессежийг хиймэл оюун ухааны загвар сургахад ашиглахгүй. Аюулгүй байдлын хяналтын зорилгоор хязгаарлагдмал хугацаанд, ихэвчлэн 30 хүртэл хоног хадгалж болно.</li>
+      <li><b>Telegram, Google Sheets</b>: таны үлдээсэн холбоо барих хүсэлтийг манай ажилтанд хүргэх, бүртгэх.</li>
+    </ul>
+
+    <h2>5. Хадгалах хугацаа</h2>
+    <ul>
+      <li><b>Ярианы түүх:</b> та 30 хоног бичээгүй бол автоматаар устгагдана.</li>
+      <li><b>Холбоо барих хүсэлт</b> (нэр, утас г.м.): үйлчилгээ үзүүлэх, баталгааны хугацаанд хэрэгтэй хэмжээнд хадгална. Та устгуулахыг хүсвэл доорх аргаар устгана.</li>
+    </ul>
+
+    <h2 id="delete">6. Мэдээллээ устгуулах</h2>
+    <p>Мэдээллээ устгуулах, засуулах, эсвэл бидэнд ямар мэдээлэл байгааг асуухыг хүсвэл:</p>
+    <ul>
+      <li>HausLab хуудас руу Messenger-ээр <b>«Миний мэдээллийг устгана уу»</b> гэж бичнэ, эсвэл</li>
+      <li><a href={site.tel}>{site.phone}</a> утсаар залгана, эсвэл</li>
+      <li>{site.email} хаягаар имэйл бичнэ.</li>
+    </ul>
+    <p>Бид хүсэлтийг хүлээн авснаас хойш 7 хоногийн дотор таны ярианы түүх, холбоо барих мэдээллийг устгаж, танд мэдэгдэнэ.</p>
+
+    <h2>7. Холбоо барих</h2>
+    <p>{site.legalName} · {site.city} · <a href={site.tel}>{site.phone}</a> · {site.email}</p>
+
+    <hr>
+
+    <h1 lang="en">Privacy Policy (English)</h1>
+    <div lang="en">
+      <p class="muted">Last updated: December 22, 2026</p>
+      <p>This policy explains how HausLab (“we”) collects, uses and stores information through our website and the Messenger chatbot of the HausLab Facebook Page.</p>
+
+      <h2>Information we collect</h2>
+      <ul>
+        <li>Messages and images you send to our Page on Messenger.</li>
+        <li>Your Page-scoped Messenger ID, used to keep the conversation context and send replies.</li>
+        <li>Details you choose to give us: name, phone number, location, room or house details.</li>
+      </ul>
+      <p>We do not access your Facebook profile, friends or any other data. The website uses no tracking or advertising cookies.</p>
+
+      <h2>How we use it</h2>
+      <p>To answer questions about our ventilation and solar products, recommend a suitable device, prepare a quote, arrange installation, and handle complaints or warranty requests. We do not sell your data or use it for advertising.</p>
+
+      <h2>Automated replies</h2>
+      <p>Replies on Messenger are written by an AI chatbot. It identifies itself as a bot, and you can ask for a human at any time.</p>
+
+      <h2>Service providers</h2>
+      <p>Meta (message delivery), Cloudflare (hosting and conversation storage), Anthropic (AI model that writes replies; Anthropic does not use this data to train its models and may retain it for a limited period, typically up to 30 days, for safety monitoring), Telegram and Google Sheets (delivering and recording contact requests to our staff).</p>
+
+      <h2>Retention</h2>
+      <p>Conversation history is deleted automatically after 30 days without a new message. Contact requests are kept as long as needed to provide the service and warranty, or until you ask us to delete them.</p>
+
+      <h2 id="delete-en">Data deletion</h2>
+      <p>To delete your data, send “Please delete my data” to the HausLab Page on Messenger, call <a href={site.tel}>+976 {site.phone}</a>, or email {site.email}. We delete your conversation history and contact details within 7 days and confirm to you.</p>
+
+      <h2>Contact</h2>
+      <p>{site.legalName}, {site.city}, Mongolia · +976 {site.phone} · {site.email}</p>
+    </div>
+  </main>
+
+  <Footer />
+</Base>
+
+<style>
+  .legal { max-width: 760px; margin: 0 auto; padding: 120px 24px 96px; font-size: 18px; line-height: 1.7; }
+  .legal h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(36px, 5vw, 56px); letter-spacing: -.03em; line-height: 1.05; margin: 0 0 12px; }
+  .legal h2 { font-family: var(--font-display); font-weight: 700; font-size: 24px; margin: 48px 0 12px; }
+  .legal p, .legal li { color: var(--ink); }
+  .legal ul { padding-left: 1.2em; margin: 0; }
+  .legal li { margin: 6px 0; }
+  .legal .muted { color: var(--ink-muted); font-size: 15px; }
+  .legal a { color: var(--brand); }
+  .legal hr { border: 0; border-top: 1px solid var(--line); margin: 80px 0 64px; }
+</style>

@@ -76,7 +76,7 @@ const problemText = [
 ].join('\n');
 
 export const knowledge = [
-  `# ${site.name} (${business.legalName})`,
+  `# ${site.name}`,
   site.description,
   `Уриа: ${site.slogan}`,
   `Утас: ${site.phone}. Хот: ${site.city}. Сайт: ${business.siteUrl}`,

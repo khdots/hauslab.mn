@@ -2,14 +2,16 @@
 export const site = {
   name: 'HausLab',
   /** албан ёсны нэр */
-  legalName: 'Хаус Лаб ХХК',
+  /** Үндсэн компани бүртгэгдмэгц «HausLab — <нэр> ХХК-ийн брэнд» болгоно */
+  legalName: 'HausLab',
   domain: 'hauslab.mn',
   slogan: 'Нарны эрчим хүч. Цэвэр агаар. Ухаалаг орон зай.',
   description:
     'Амины орон сууц, зуслангийн байшинд зориулсан нарны эрчим хүч, агааржуулалтын орчин үеийн шийдлүүд.',
   phone: '8900-3317',
   tel: 'tel:+97689003317',
-  email: 'info@hauslab.mn',
+  /** hauslab.mn домэйн холбогдмогц info@hauslab.mn болгоно */
+  email: 'kh.dots@gmail.com',
   city: 'Улаанбаатар хот',
   year: 2026,
 };

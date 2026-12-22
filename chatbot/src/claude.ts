@@ -40,7 +40,7 @@ export const tools: Tool[] = [
       type: 'object',
       additionalProperties: false,
       properties: {
-        reason: { type: 'string', enum: ['complaint', 'warranty', 'large_order', 'wants_human', 'other'] },
+        reason: { type: 'string', enum: ['complaint', 'warranty', 'large_order', 'wants_human', 'data_deletion', 'other'] },
         summary: { type: 'string', description: 'Юу болсныг 1–3 өгүүлбэрээр' },
         phone: { type: 'string', description: 'Мэдэгдэж байгаа бол утас, үгүй бол хоосон' },
       },

@@ -12,7 +12,10 @@ const { compact = false } = Astro.props;
     <div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 32px; justify-content: space-between; align-items: center; font-size: 14px; color: var(--ink-muted)">
       <img src="/assets/img/hauslab-horizontal-primary.svg" alt="HausLab" width="125" height="28" style="height: 28px; width: auto; display: block">
       <span>{site.slogan}</span>
-      <a href="/" style="color: var(--brand); font-weight: 600; text-decoration: none">← Нүүр хуудас</a>
+      <span style="display: flex; gap: 24px; align-items: center">
+        <a class="navlink" href="/privacy/">Нууцлалын бодлого</a>
+        <a href="/" style="color: var(--brand); font-weight: 600; text-decoration: none">← Нүүр хуудас</a>
+      </span>
     </div>
   </footer>
 ) : (
@@ -44,7 +47,7 @@ const { compact = false } = Astro.props;
       </div>
       <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line-soft); font-size: 13px; color: var(--ink-muted)">
         <span>© {site.year} {site.legalName}</span>
-        <span>Агааржуулалт · Нарны эрчим хүч</span>
+        <a class="navlink" href="/privacy/">Нууцлалын бодлого</a>
       </div>
     </div>
   </footer>

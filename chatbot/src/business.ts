@@ -12,7 +12,8 @@ export const prices: Record<string, string> = {
 };
 
 export const business = {
-  legalName: 'Хаус Лаб ХХК',
+  /** Үндсэн компани бүртгэгдмэгц солино */
+  legalName: 'HausLab',
   /** hauslab.mn домэйн холбогдмогц солино */
   siteUrl: 'https://hauslab.kh-dots.workers.dev',
   facts: [
