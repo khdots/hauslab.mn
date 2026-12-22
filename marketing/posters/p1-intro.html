@@ -29,6 +29,8 @@
   .items { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 40px; }
   .item { border: 1.5px solid rgba(255,255,255,.16); border-radius: 22px; padding: 22px 26px; display: flex; align-items: center; gap: 22px; }
   .num { text-align: center; } .num em { display: block; font-style: normal; font-size: 16px; font-weight: 700; letter-spacing: .08em; color: #C9CCCF; margin-top: 6px; } .num { font-size: 64px; font-weight: 700; color: #D99D19; line-height: 1; letter-spacing: -.04em; }
+  .mark { flex: none; width: 54px; height: 54px; border-radius: 16px; background: rgba(217,157,25,.14); position: relative; }
+  .mark::after { content: ''; position: absolute; right: 12px; top: 12px; border-top: 22px solid #D99D19; border-left: 22px solid transparent; }
   .item b { display: block; font-size: 27px; letter-spacing: -.01em; }
   .item small { display: block; font-size: 20px; color: #C9CCCF; margin-top: 4px; }
 
@@ -49,8 +51,8 @@
     <h1>Өвөлдөө ч цонх нээлгүй<br><span>цэвэр, дулаан агаар.</span></h1>
 
     <div class="items">
-      <div class="item"><div class="num">5<em>ШИРХЭГ</em></div><div><b>ECO-Comfort Plus</b><small>Дулаанаа алдахгүй сэлгэнэ</small></div></div>
-      <div class="item"><div class="num">2<em>ШИРХЭГ</em></div><div><b>AV-EW8</b><small>Цагт 80 м³ дулаан агаар</small></div></div>
+      <div class="item"><div class="mark"></div><div><b>ECO-Comfort Plus</b><small>Дулаанаа алдахгүй сэлгэнэ</small></div></div>
+      <div class="item"><div class="mark"></div><div><b>AV-EW8</b><small>Цагт 80 м³ дулаан агаар</small></div></div>
     </div>
 
     <div class="cta">
