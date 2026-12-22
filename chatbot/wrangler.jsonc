@@ -1,0 +1,15 @@
+// HausLab Messenger чатбот. Нууц утгуудыг `npx wrangler secret put <НЭР>`-ээр оруулна (README.md).
+{
+  "name": "hauslab-bot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    "GRAPH_VERSION": "v21.0"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "CONVERSATION", "class_name": "Conversation" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Conversation"] }],
+  "observability": { "enabled": true }
+}

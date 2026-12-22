@@ -1,0 +1,19 @@
+{
+  "name": "hauslab-bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "esbuild test/run.ts --bundle --platform=node --format=esm --outfile=.wrangler/test.mjs --log-level=warning && node .wrangler/test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.24.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.2"
+  }
+}
