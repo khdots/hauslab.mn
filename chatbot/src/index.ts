@@ -191,7 +191,7 @@ export class Conversation extends DurableObject<Env> {
       console.error('claude', err);
       // Түүхэнд хэрэглэгчийн мессежийг л нэмнэ — дараагийн удаа контекст алдагдахгүй
       await s.put('history', [...history, { role: 'user', content: userContent }]);
-      reply = 'Уучлаарай, түр саатал гарлаа. Хэсэг хугацааны дараа дахин бичнэ үү, эсвэл 8900-3317 руу залгаарай.';
+      reply = 'Уучлаарай, түр саатал гарлаа. Хэсэг хугацааны дараа дахин бичнэ үү, эсвэл 9017-8887 руу залгаарай.';
       await telegram(env, `⚠️ Чатбот алдаа (${psid}): ${String(err).slice(0, 300)}`).catch(() => {});
     }
 

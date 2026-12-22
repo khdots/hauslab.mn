@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>П1 — HausLab, удахгүй ирнэ</title>
+<style>
+  @font-face { font-family: Manrope; font-weight: 400; src: url(../../public/assets/fonts/Manrope-Regular.woff2) format('woff2'); }
+  @font-face { font-family: Manrope; font-weight: 700; src: url(../../public/assets/fonts/Manrope-Bold.woff2) format('woff2'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; overflow: hidden; background: #F8F6F0; }
+  body { font-family: Manrope, 'Segoe UI', Arial, sans-serif; color: #17191B; -webkit-font-smoothing: antialiased; }
+
+  .photo { position: absolute; inset: 0 0 auto 0; height: 760px; background: url(../../public/assets/img/hero-comfort.jpg) 30% 40% / cover no-repeat; }
+  .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(23,25,27,.0) 55%, rgba(23,25,27,.55) 100%); }
+
+  .slogan { position: absolute; top: 56px; right: 56px; color: #17191B; background: rgba(248,246,240,.88); border-radius: 999px; padding: 12px 22px; font-size: 19px; font-weight: 700; }
+  .logo { position: absolute; top: 48px; left: 56px; height: 52px; padding: 12px 22px; background: #17191B; border-radius: 999px; display: flex; align-items: center; }
+  .logo img { height: 28px; display: block; }
+
+
+  .panel { position: absolute; left: 0; right: 0; bottom: 0; height: 590px; background: #17191B; color: #FFFFFF; padding: 60px 56px 0; }
+  .tri { position: absolute; right: 0; top: 0; width: 0; height: 0; border-top: 150px solid #D99D19; border-left: 150px solid transparent; }
+
+  .kicker { display: inline-flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 700; letter-spacing: .16em; color: #D99D19; }
+  .kicker i { width: 12px; height: 12px; border-radius: 50%; background: #D99D19; box-shadow: 0 0 0 6px rgba(217,157,25,.22); }
+  h1 { font-size: 76px; line-height: 1.02; letter-spacing: -.035em; font-weight: 700; margin-top: 22px; }
+  h1 span { color: #9EA3A8; }
+
+  .items { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 40px; }
+  .item { border: 1.5px solid rgba(255,255,255,.16); border-radius: 22px; padding: 22px 26px; display: flex; align-items: center; gap: 22px; }
+  .num { text-align: center; } .num em { display: block; font-style: normal; font-size: 16px; font-weight: 700; letter-spacing: .08em; color: #C9CCCF; margin-top: 6px; } .num { font-size: 64px; font-weight: 700; color: #D99D19; line-height: 1; letter-spacing: -.04em; }
+  .item b { display: block; font-size: 27px; letter-spacing: -.01em; }
+  .item small { display: block; font-size: 20px; color: #C9CCCF; margin-top: 4px; }
+
+  .cta { position: absolute; left: 56px; right: 56px; bottom: 52px; display: flex; justify-content: space-between; align-items: center; }
+  .cta .when { font-size: 24px; color: #C9CCCF; }
+  .cta .when b { color: #FFFFFF; }
+  .cta .btn { background: #D99D19; color: #17191B; font-weight: 700; font-size: 26px; padding: 18px 30px; border-radius: 999px; }
+</style>
+</head>
+<body>
+  <div class="photo"></div>
+  <div class="slogan">Нарны эрчим хүч · Цэвэр агаар</div>
+  <div class="logo"><img src="../../public/assets/img/hauslab-horizontal-white.svg" alt="HausLab"></div>
+
+  <div class="panel">
+    <div class="tri"></div>
+    <div class="kicker"><i></i>ТОО ШИРХЭГ ХЯЗГААРТАЙ</div>
+    <h1>Өвөлдөө ч цонх нээлгүй<br><span>цэвэр, дулаан агаар.</span></h1>
+
+    <div class="items">
+      <div class="item"><div class="num">5<em>ШИРХЭГ</em></div><div><b>ECO-Comfort Plus</b><small>Дулаанаа алдахгүй сэлгэнэ</small></div></div>
+      <div class="item"><div class="num">2<em>ШИРХЭГ</em></div><div><b>AV-EW8</b><small>Цагт 80 м³ дулаан агаар</small></div></div>
+    </div>
+
+    <div class="cta">
+      <div class="when"><b>1-р сарын эхээр</b> ирнэ · 9017-8887</div>
+      <div class="btn">Захиалга өгөх →</div>
+    </div>
+  </div>
+</body>
+</html>

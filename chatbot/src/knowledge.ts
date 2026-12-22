@@ -79,7 +79,7 @@ export const knowledge = [
   `# ${site.name}`,
   site.description,
   `Уриа: ${site.slogan}`,
-  `Утас: ${site.phone}. Хот: ${site.city}. Сайт: ${business.siteUrl}`,
+  `Утас: ${business.phone}. Хот: ${site.city}. Сайт: ${business.siteUrl}`,
   '',
   '## Компанийн нөхцөл',
   ...business.facts.map((f) => `- ${f}`),

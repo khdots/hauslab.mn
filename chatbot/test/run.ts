@@ -56,7 +56,7 @@ assert.ok(parts.length > 1 && parts.every((p) => p.length <= 1900));
 assert.ok(!leadHtml({ name: '<b>x', phone: '1', location: '', room: '', interest: '', notes: '' }, 'p').includes('<b>x'));
 
 // мэдлэг: үнэ орсон, нийлүүлэгчийн нэр ороогүй
-for (const s of ['950,000₮', '1,200,000₮', '1,650,000₮', 'H13', 'Аргүнт', '8900-3317']) assert.ok(SYSTEM_PROMPT.includes(s), s);
+for (const s of ['950,000₮', '1,200,000₮', '1,650,000₮', 'H13', 'Аргүнт', '9017-8887']) assert.ok(SYSTEM_PROMPT.includes(s), s);
 assert.ok(!/airwoods|holtop group|bluesun/i.test(SYSTEM_PROMPT.replace(/Holtop Wall ERV/g, '')), 'supplier name leaked');
 
 console.log(`OK — system prompt ${SYSTEM_PROMPT.length} тэмдэгт`);
